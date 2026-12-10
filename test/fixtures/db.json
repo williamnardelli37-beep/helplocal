@@ -1,0 +1,922 @@
+{
+  "meta": {
+    "generator": "tool/generate_mock_db.py",
+    "seed": 20260717,
+    "city": "Caxias do Sul - RS",
+    "note": "Dados fictícios para desenvolvimento. Marcas usadas apenas como referência visual do mockup v1."
+  },
+  "users": [
+    {
+      "id": "u001",
+      "name": "Alisson Agostinetto",
+      "cpf": "03516947063",
+      "email": "alisson@helplocal.com.br",
+      "whatsapp": "54999110001",
+      "gender": "Masculino",
+      "birthDate": "1994-03-12",
+      "password": "123456",
+      "address": {
+        "street": "Rua Travessão Leopoldina",
+        "number": "400",
+        "district": "Centro",
+        "city": "Caxias do Sul",
+        "state": "RS",
+        "cep": "95020-450",
+        "lat": -29.1634,
+        "lng": -51.1797
+      }
+    },
+    {
+      "id": "u002",
+      "name": "Arsenio Muanda",
+      "cpf": "52998224725",
+      "email": "arsenio@helplocal.com.br",
+      "whatsapp": "54999110002",
+      "gender": "Masculino",
+      "birthDate": "1990-07-01",
+      "password": "123456",
+      "address": {
+        "street": "Rua Sinimbu",
+        "number": "1500",
+        "district": "Centro",
+        "city": "Caxias do Sul",
+        "state": "RS",
+        "cep": "95020-001",
+        "lat": -29.1678,
+        "lng": -51.1794
+      }
+    }
+  ],
+  "markets": [
+    {
+      "id": "m001",
+      "name": "Companhia Zaffari & Bourbon",
+      "tradeName": "Zaffari",
+      "type": "market",
+      "address": "Rua Os Dezoito do Forte, 2440 - São Pelegrino, Caxias do Sul - RS",
+      "phone": "(54) 3220-9000",
+      "location": {
+        "lat": -29.1601,
+        "lng": -51.1685
+      },
+      "hours": {
+        "weekdays": "08:00-22:00",
+        "sunday": "08:30-20:00"
+      },
+      "rating": 4.7,
+      "ratingCount": 322,
+      "pricesUpdatedMinutesAgo": 120,
+      "productPrices": {
+        "p001": 26.37,
+        "p002": 24.74,
+        "p003": 6.75,
+        "p004": 6.38,
+        "p005": 8.04,
+        "p006": 6.24,
+        "p007": 6.37,
+        "p008": 6.68,
+        "p009": 6.86,
+        "p010": 5.14,
+        "p011": 7.5,
+        "p012": 12.03,
+        "p013": 17.51,
+        "p014": 4.05,
+        "p015": 4.46,
+        "p016": 4.89,
+        "p017": 8.61,
+        "p018": 8.09,
+        "p019": 10.2,
+        "p020": 9.89,
+        "p021": 16.45,
+        "p022": 4.43,
+        "p023": 15.05,
+        "p024": 4.01,
+        "p025": 2.67,
+        "p026": 12.42,
+        "p027": 5.62,
+        "p028": 8.53,
+        "p029": 8.47,
+        "p030": 12.01
+      }
+    },
+    {
+      "id": "m002",
+      "name": "Stock Center Comercial Zaffari LTDA",
+      "tradeName": "Stok Center",
+      "type": "market",
+      "address": "RSC-453, km 3,5 - Desvio Rizzo, Caxias do Sul - RS",
+      "phone": "(54) 3227-1200",
+      "location": {
+        "lat": -29.1385,
+        "lng": -51.2004
+      },
+      "hours": {
+        "weekdays": "08:00-22:00",
+        "sunday": "08:30-20:00"
+      },
+      "rating": 4.4,
+      "ratingCount": 187,
+      "pricesUpdatedMinutesAgo": 60,
+      "productPrices": {
+        "p001": 25.82,
+        "p002": 25.52,
+        "p003": 7.36,
+        "p004": 6.51,
+        "p005": 8.36,
+        "p006": 5.99,
+        "p007": 6.54,
+        "p008": 6.3,
+        "p009": 7.53,
+        "p010": 5.26,
+        "p011": 7.57,
+        "p012": 12.32,
+        "p013": 18.07,
+        "p014": 4.31,
+        "p015": 4.61,
+        "p016": 4.73,
+        "p017": 9.1,
+        "p018": 8.26,
+        "p019": 10.36,
+        "p020": 9.95,
+        "p021": 16.68,
+        "p022": 4.93,
+        "p023": 14.95,
+        "p024": 3.9,
+        "p025": 2.82,
+        "p026": 12.33,
+        "p027": 5.57,
+        "p028": 8.21,
+        "p029": 8.77,
+        "p030": 12.85
+      }
+    },
+    {
+      "id": "m003",
+      "name": "Supermercados Irmãos Andreazza LTDA",
+      "tradeName": "Andreazza",
+      "type": "market",
+      "address": "Rua Bento Gonçalves, 2200 - Cruzeiro, Caxias do Sul - RS",
+      "phone": "(54) 3218-3500",
+      "location": {
+        "lat": -29.1512,
+        "lng": -51.153
+      },
+      "hours": {
+        "weekdays": "08:00-22:00",
+        "sunday": "08:30-20:00"
+      },
+      "rating": 4.3,
+      "ratingCount": 240,
+      "pricesUpdatedMinutesAgo": 35,
+      "productPrices": {
+        "p001": 29.26,
+        "p002": 24.31,
+        "p003": 6.98,
+        "p004": 6.59,
+        "p005": 8.56,
+        "p006": 6.5,
+        "p007": 6.36,
+        "p008": 6.83,
+        "p009": 7.56,
+        "p010": 5.2,
+        "p011": 8.31,
+        "p012": 12.56,
+        "p013": 19.5,
+        "p014": 4.34,
+        "p015": 4.62,
+        "p016": 4.92,
+        "p017": 9.01,
+        "p018": 8.22,
+        "p019": 10.78,
+        "p020": 9.76,
+        "p021": 17.91,
+        "p022": 4.94,
+        "p023": 15.58,
+        "p024": 4.02,
+        "p025": 2.66,
+        "p026": 13.39,
+        "p027": 5.76,
+        "p028": 9.36,
+        "p029": 9.18,
+        "p030": 12.54
+      }
+    },
+    {
+      "id": "m004",
+      "name": "Rede Multi Mercados Safra",
+      "tradeName": "Multi Mercados",
+      "type": "market",
+      "address": "Av. Rubem Bento Alves, 3000 - Cinquentenário, Caxias do Sul - RS",
+      "phone": "(54) 3025-4400",
+      "location": {
+        "lat": -29.183,
+        "lng": -51.199
+      },
+      "hours": {
+        "weekdays": "08:00-22:00",
+        "sunday": "08:30-20:00"
+      },
+      "rating": 4.1,
+      "ratingCount": 96,
+      "pricesUpdatedMinutesAgo": 1440,
+      "productPrices": {
+        "p001": 27.26,
+        "p002": 24.87,
+        "p003": 7.54,
+        "p004": 6.62,
+        "p005": 8.55,
+        "p006": 6.69,
+        "p007": 6.36,
+        "p008": 6.54,
+        "p009": 7.37,
+        "p010": 5.41,
+        "p011": 7.97,
+        "p012": 12.83,
+        "p013": 19.57,
+        "p014": 4.29,
+        "p015": 4.28,
+        "p016": 5.12,
+        "p017": 9.19,
+        "p018": 8.75,
+        "p019": 10.79,
+        "p020": 10.36,
+        "p021": 17.35,
+        "p022": 4.56,
+        "p023": 16.64,
+        "p024": 4.09,
+        "p025": 2.72,
+        "p026": 13.7,
+        "p027": 6.31,
+        "p028": 9.33,
+        "p029": 9.42,
+        "p030": 12.34
+      }
+    },
+    {
+      "id": "m005",
+      "name": "Hipermercados Carrefour",
+      "tradeName": "Carrefour",
+      "type": "market",
+      "address": "Rod. BR-116, 14500 - Nossa Sra. de Fátima, Caxias do Sul - RS",
+      "phone": "(54) 3209-6000",
+      "location": {
+        "lat": -29.1592,
+        "lng": -51.1901
+      },
+      "hours": {
+        "weekdays": "08:00-22:00",
+        "sunday": "08:30-20:00"
+      },
+      "rating": 4.0,
+      "ratingCount": 415,
+      "pricesUpdatedMinutesAgo": 120,
+      "productPrices": {
+        "p001": 26.94,
+        "p002": 26.63,
+        "p003": 6.98,
+        "p004": 7.38,
+        "p005": 8.3,
+        "p006": 6.82,
+        "p007": 6.05,
+        "p008": 7.31,
+        "p009": 7.77,
+        "p010": 5.22,
+        "p011": 8.5,
+        "p012": 12.59,
+        "p013": 19.67,
+        "p014": 4.53,
+        "p015": 4.57,
+        "p016": 4.99,
+        "p017": 8.81,
+        "p018": 8.94,
+        "p019": 11.06,
+        "p020": 10.23,
+        "p021": 17.38,
+        "p022": 4.67,
+        "p023": 15.82,
+        "p024": 4.09,
+        "p025": 2.74,
+        "p026": 13.25,
+        "p027": 6.31,
+        "p028": 9.34,
+        "p029": 9.11,
+        "p030": 13.25
+      }
+    },
+    {
+      "id": "m006",
+      "name": "Sams Club Walmart Brasil LTDA",
+      "tradeName": "Sam's Club",
+      "type": "market",
+      "address": "Rua Plácido de Castro, 900 - Exposição, Caxias do Sul - RS",
+      "phone": "(54) 3289-1100",
+      "location": {
+        "lat": -29.1655,
+        "lng": -51.1758
+      },
+      "hours": {
+        "weekdays": "08:00-22:00",
+        "sunday": "08:30-20:00"
+      },
+      "rating": 4.2,
+      "ratingCount": 133,
+      "pricesUpdatedMinutesAgo": 300,
+      "productPrices": {
+        "p001": 30.92,
+        "p002": 25.49,
+        "p003": 7.13,
+        "p004": 7.56,
+        "p005": 8.01,
+        "p006": 6.61,
+        "p007": 6.81,
+        "p008": 7.18,
+        "p009": 7.79,
+        "p010": 5.14,
+        "p011": 8.34,
+        "p012": 13.31,
+        "p013": 20.95,
+        "p014": 4.47,
+        "p015": 4.82,
+        "p016": 5.13,
+        "p017": 8.89,
+        "p018": 8.88,
+        "p019": 11.92,
+        "p020": 10.01,
+        "p021": 17.08,
+        "p022": 5.28,
+        "p023": 16.39,
+        "p024": 3.96,
+        "p025": 2.79,
+        "p026": 13.39,
+        "p027": 6.07,
+        "p028": 9.71,
+        "p029": 9.75,
+        "p030": 13.45
+      }
+    },
+    {
+      "id": "m007",
+      "name": "Supermercados Crisan LTDA",
+      "tradeName": "Super Crisan",
+      "type": "market",
+      "address": "Rua Ludovico Cavinato, 1600 - Santa Catarina, Caxias do Sul - RS",
+      "phone": "(54) 3213-7700",
+      "location": {
+        "lat": -29.1758,
+        "lng": -51.1652
+      },
+      "hours": {
+        "weekdays": "08:00-22:00",
+        "sunday": "08:30-20:00"
+      },
+      "rating": 3.9,
+      "ratingCount": 78,
+      "pricesUpdatedMinutesAgo": 35,
+      "productPrices": {
+        "p001": 30.72,
+        "p002": 26.49,
+        "p003": 7.73,
+        "p004": 7.04,
+        "p005": 8.47,
+        "p006": 7.01,
+        "p007": 7.06,
+        "p008": 7.71,
+        "p009": 7.83,
+        "p010": 5.62,
+        "p011": 8.39,
+        "p012": 13.36,
+        "p013": 20.61,
+        "p014": 4.79,
+        "p015": 5.03,
+        "p016": 5.1,
+        "p017": 9.13,
+        "p018": 8.74,
+        "p019": 12.19,
+        "p020": 11.25,
+        "p021": 19.33,
+        "p022": 4.98,
+        "p023": 16.41,
+        "p024": 4.24,
+        "p025": 3.0,
+        "p026": 13.14,
+        "p027": 6.06,
+        "p028": 9.08,
+        "p029": 9.58,
+        "p030": 13.26
+      }
+    }
+  ],
+  "fuelStations": [
+    {
+      "id": "f001",
+      "name": "Posto Shell Brasil LTDA",
+      "tradeName": "Shell",
+      "type": "fuelStation",
+      "address": "Rod. RSC-453, km 98 - Ana Rech, Caxias do Sul - RS",
+      "phone": "(54) 3283-0001",
+      "location": {
+        "lat": -29.206,
+        "lng": -51.15
+      },
+      "hours": {
+        "weekdays": "06:00-00:00",
+        "sunday": "07:00-21:00"
+      },
+      "rating": 4.5,
+      "ratingCount": 154,
+      "pricesUpdatedMinutesAgo": 180,
+      "fuelPrices": {
+        "gasolina_comum": 5.29,
+        "gasolina_aditivada": 5.53,
+        "diesel": 5.65,
+        "gnv": 4.15,
+        "etanol": 3.71
+      }
+    },
+    {
+      "id": "f002",
+      "name": "Rede de Postos Ipiranga",
+      "tradeName": "Ipiranga",
+      "type": "fuelStation",
+      "address": "Av. Bom Pastor, 1800 - Desvio Rizzo, Caxias do Sul - RS",
+      "phone": "(54) 3283-0002",
+      "location": {
+        "lat": -29.115,
+        "lng": -51.221
+      },
+      "hours": {
+        "weekdays": "06:00-00:00",
+        "sunday": "07:00-21:00"
+      },
+      "rating": 4.3,
+      "ratingCount": 98,
+      "pricesUpdatedMinutesAgo": 720,
+      "fuelPrices": {
+        "gasolina_comum": 5.42,
+        "gasolina_aditivada": 5.66,
+        "diesel": 5.79,
+        "gnv": 4.25,
+        "etanol": 3.8
+      }
+    },
+    {
+      "id": "f003",
+      "name": "Rede de Postos Gambino Filial 27",
+      "tradeName": "Postos Gambino",
+      "type": "fuelStation",
+      "address": "Rua Moreira César, 2650 - Pio X, Caxias do Sul - RS",
+      "phone": "(54) 3283-0003",
+      "location": {
+        "lat": -29.1495,
+        "lng": -51.162
+      },
+      "hours": {
+        "weekdays": "06:00-00:00",
+        "sunday": "07:00-21:00"
+      },
+      "rating": 4.2,
+      "ratingCount": 112,
+      "pricesUpdatedMinutesAgo": 300,
+      "fuelPrices": {
+        "gasolina_comum": 5.59,
+        "gasolina_aditivada": 5.84,
+        "diesel": 5.97,
+        "gnv": 4.39,
+        "etanol": 3.93
+      }
+    },
+    {
+      "id": "f004",
+      "name": "Sim Rede de Postos LTDA",
+      "tradeName": "Sim",
+      "type": "fuelStation",
+      "address": "Rod. BR-116, km 145,4 - São Ciro, Caxias do Sul - RS",
+      "phone": "(54) 3283-0004",
+      "location": {
+        "lat": -29.1447,
+        "lng": -51.1971
+      },
+      "hours": {
+        "weekdays": "06:00-00:00",
+        "sunday": "07:00-21:00"
+      },
+      "rating": 4.5,
+      "ratingCount": 132,
+      "pricesUpdatedMinutesAgo": 35,
+      "fuelPrices": {
+        "gasolina_comum": 5.89,
+        "gasolina_aditivada": 6.15,
+        "diesel": 6.29,
+        "gnv": 4.62,
+        "etanol": 4.14
+      }
+    },
+    {
+      "id": "f005",
+      "name": "Postos Petrobras Imigrante",
+      "tradeName": "Petrobras",
+      "type": "fuelStation",
+      "address": "Av. Reinaldo Cioato, 300 - Imigrante, Caxias do Sul - RS",
+      "phone": "(54) 3283-0005",
+      "location": {
+        "lat": -29.1701,
+        "lng": -51.1852
+      },
+      "hours": {
+        "weekdays": "06:00-00:00",
+        "sunday": "07:00-21:00"
+      },
+      "rating": 4.0,
+      "ratingCount": 87,
+      "pricesUpdatedMinutesAgo": 60,
+      "fuelPrices": {
+        "gasolina_comum": 5.99,
+        "gasolina_aditivada": 6.26,
+        "diesel": 6.4,
+        "gnv": 4.7,
+        "etanol": 4.21
+      }
+    },
+    {
+      "id": "f006",
+      "name": "Rede de Posto Rodeio",
+      "tradeName": "Postos Rodeio",
+      "type": "fuelStation",
+      "address": "Rua Atílio Andreazza, 3500 - Sagrada Família, Caxias do Sul - RS",
+      "phone": "(54) 3283-0006",
+      "location": {
+        "lat": -29.1725,
+        "lng": -51.1712
+      },
+      "hours": {
+        "weekdays": "06:00-00:00",
+        "sunday": "07:00-21:00"
+      },
+      "rating": 3.8,
+      "ratingCount": 64,
+      "pricesUpdatedMinutesAgo": 60,
+      "fuelPrices": {
+        "gasolina_comum": 6.1,
+        "gasolina_aditivada": 6.37,
+        "diesel": 6.52,
+        "gnv": 4.79,
+        "etanol": 4.28
+      }
+    },
+    {
+      "id": "f007",
+      "name": "Rede de Postos Modelo",
+      "tradeName": "Modelo",
+      "type": "fuelStation",
+      "address": "Rod. RS-122, km 66 - Forqueta, Caxias do Sul - RS",
+      "phone": "(54) 3283-0007",
+      "location": {
+        "lat": -29.121,
+        "lng": -51.135
+      },
+      "hours": {
+        "weekdays": "06:00-00:00",
+        "sunday": "07:00-21:00"
+      },
+      "rating": 3.9,
+      "ratingCount": 71,
+      "pricesUpdatedMinutesAgo": 720,
+      "fuelPrices": {
+        "gasolina_comum": 6.19,
+        "gasolina_aditivada": 6.47,
+        "diesel": 6.61,
+        "gnv": 4.86,
+        "etanol": 4.35
+      }
+    }
+  ],
+  "fuelTypes": [
+    {
+      "id": "gasolina_comum",
+      "name": "Gasolina comum"
+    },
+    {
+      "id": "gasolina_aditivada",
+      "name": "Gasolina aditivada"
+    },
+    {
+      "id": "diesel",
+      "name": "Diesel"
+    },
+    {
+      "id": "gnv",
+      "name": "GNV"
+    },
+    {
+      "id": "etanol",
+      "name": "Etanol"
+    }
+  ],
+  "products": [
+    {
+      "id": "p001",
+      "name": "Arroz parboilizado Tio João 5kg",
+      "brand": "Tio João",
+      "category": "Mercearia",
+      "unit": "5kg",
+      "ean": "7893500020158"
+    },
+    {
+      "id": "p002",
+      "name": "Arroz branco tipo 1 Camil 5kg",
+      "brand": "Camil",
+      "category": "Mercearia",
+      "unit": "5kg",
+      "ean": "7896006711131"
+    },
+    {
+      "id": "p003",
+      "name": "Feijão preto tipo 1 Caldão 1kg",
+      "brand": "Caldão",
+      "category": "Mercearia",
+      "unit": "1kg",
+      "ean": "7896292300019"
+    },
+    {
+      "id": "p004",
+      "name": "Feijão preto tipo 1 Safra 1kg",
+      "brand": "Safra",
+      "category": "Mercearia",
+      "unit": "1kg",
+      "ean": "7896292300026"
+    },
+    {
+      "id": "p005",
+      "name": "Feijão preto tipo 1 Camil 1kg",
+      "brand": "Camil",
+      "category": "Mercearia",
+      "unit": "1kg",
+      "ean": "7896006744441"
+    },
+    {
+      "id": "p006",
+      "name": "Feijão preto tipo 1 GL 1kg",
+      "brand": "GL",
+      "category": "Mercearia",
+      "unit": "1kg",
+      "ean": "7896292300033"
+    },
+    {
+      "id": "p007",
+      "name": "Feijão preto tipo 1 RD Alimentos 1kg",
+      "brand": "RD Alimentos",
+      "category": "Mercearia",
+      "unit": "1kg",
+      "ean": "7896292300040"
+    },
+    {
+      "id": "p008",
+      "name": "Feijão preto tipo 1 Azulão 1kg",
+      "brand": "Azulão",
+      "category": "Mercearia",
+      "unit": "1kg",
+      "ean": "7896292300057"
+    },
+    {
+      "id": "p009",
+      "name": "Feijão preto tipo 1 Kicaldo 1kg",
+      "brand": "Kicaldo",
+      "category": "Mercearia",
+      "unit": "1kg",
+      "ean": "7896116900011"
+    },
+    {
+      "id": "p010",
+      "name": "Farinha de milho grossa Sinhá 1kg",
+      "brand": "Sinhá",
+      "category": "Mercearia",
+      "unit": "1kg",
+      "ean": "7896003701210"
+    },
+    {
+      "id": "p011",
+      "name": "Óleo de soja Soya 900ml",
+      "brand": "Soya",
+      "category": "Mercearia",
+      "unit": "900ml",
+      "ean": "7891107101621"
+    },
+    {
+      "id": "p012",
+      "name": "Café solúvel Nescafé Tradição 100g",
+      "brand": "Nescafé",
+      "category": "Mercearia",
+      "unit": "100g",
+      "ean": "7891000100103"
+    },
+    {
+      "id": "p013",
+      "name": "Açúcar cristal União 5kg",
+      "brand": "União",
+      "category": "Mercearia",
+      "unit": "5kg",
+      "ean": "7891910000197"
+    },
+    {
+      "id": "p014",
+      "name": "Macarrão espaguete Galo 500g",
+      "brand": "Galo",
+      "category": "Mercearia",
+      "unit": "500g",
+      "ean": "7891080100017"
+    },
+    {
+      "id": "p015",
+      "name": "Macarrão instantâneo Cup Noodles 68g",
+      "brand": "Nissin",
+      "category": "Mercearia",
+      "unit": "68g",
+      "ean": "7891079000104"
+    },
+    {
+      "id": "p016",
+      "name": "Leite integral Italac 1L",
+      "brand": "Italac",
+      "category": "Frios e Laticínios",
+      "unit": "1L",
+      "ean": "7898080640611"
+    },
+    {
+      "id": "p017",
+      "name": "Queijo mussarela fatiado Tirol 150g",
+      "brand": "Tirol",
+      "category": "Frios e Laticínios",
+      "unit": "150g",
+      "ean": "7896256600018"
+    },
+    {
+      "id": "p018",
+      "name": "Margarina Qualy com sal 500g",
+      "brand": "Qualy",
+      "category": "Frios e Laticínios",
+      "unit": "500g",
+      "ean": "7891515901066"
+    },
+    {
+      "id": "p019",
+      "name": "Bandeja de ovos dúzia Stragliotto",
+      "brand": "Stragliotto",
+      "category": "Hortifruti",
+      "unit": "12un",
+      "ean": "7898952160016"
+    },
+    {
+      "id": "p020",
+      "name": "Refrigerante Coca-Cola 2L",
+      "brand": "Coca-Cola",
+      "category": "Bebidas",
+      "unit": "2L",
+      "ean": "7894900011517"
+    },
+    {
+      "id": "p021",
+      "name": "Suco de uva integral Aurora 1,5L",
+      "brand": "Aurora",
+      "category": "Bebidas",
+      "unit": "1.5L",
+      "ean": "7891141039013"
+    },
+    {
+      "id": "p022",
+      "name": "Cerveja Polar export lata 473ml",
+      "brand": "Polar",
+      "category": "Bebidas",
+      "unit": "473ml",
+      "ean": "7891149104307"
+    },
+    {
+      "id": "p023",
+      "name": "Papel higiénico Neve folha dupla 12un",
+      "brand": "Neve",
+      "category": "Higiene",
+      "unit": "12un",
+      "ean": "7891172422708"
+    },
+    {
+      "id": "p024",
+      "name": "Sabonete Dove original 90g",
+      "brand": "Dove",
+      "category": "Higiene",
+      "unit": "90g",
+      "ean": "7891150055609"
+    },
+    {
+      "id": "p025",
+      "name": "Detergente Ypê neutro 500ml",
+      "brand": "Ypê",
+      "category": "Limpeza",
+      "unit": "500ml",
+      "ean": "7896098900085"
+    },
+    {
+      "id": "p026",
+      "name": "Sabão em pó Omo lavagem perfeita 1,6kg",
+      "brand": "Omo",
+      "category": "Limpeza",
+      "unit": "1.6kg",
+      "ean": "7891150066687"
+    },
+    {
+      "id": "p027",
+      "name": "Banana caturra kg",
+      "brand": "Hortifruti",
+      "category": "Hortifruti",
+      "unit": "kg",
+      "ean": "2000000000017"
+    },
+    {
+      "id": "p028",
+      "name": "Tomate longa vida kg",
+      "brand": "Hortifruti",
+      "category": "Hortifruti",
+      "unit": "kg",
+      "ean": "2000000000024"
+    },
+    {
+      "id": "p029",
+      "name": "Pão francês kg",
+      "brand": "Padaria",
+      "category": "Padaria",
+      "unit": "kg",
+      "ean": "2000000000031"
+    },
+    {
+      "id": "p030",
+      "name": "Frango inteiro congelado kg",
+      "brand": "Aurora",
+      "category": "Açougue",
+      "unit": "kg",
+      "ean": "2000000000048"
+    }
+  ],
+  "banners": [
+    {
+      "id": "b001",
+      "title": "Economize na cesta básica",
+      "tag": "ofertas"
+    },
+    {
+      "id": "b002",
+      "title": "Compare combustíveis perto de você",
+      "tag": "combustivel"
+    },
+    {
+      "id": "b003",
+      "title": "Gere sua checklist de compras",
+      "tag": "checklist"
+    },
+    {
+      "id": "b004",
+      "title": "Novos mercados na HelpLocal",
+      "tag": "novidades"
+    },
+    {
+      "id": "b005",
+      "title": "Indique amigos e ganhe 30 dias",
+      "tag": "recompensas"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "n001",
+      "type": "news",
+      "title": "Novos estabelecimentos estão fazendo parte da HelpLocal",
+      "minutesAgo": 60
+    },
+    {
+      "id": "n002",
+      "type": "reward",
+      "title": "Parabéns pela economia! Você já completou 10 comparações",
+      "minutesAgo": 120
+    },
+    {
+      "id": "n003",
+      "type": "tip",
+      "title": "Indique nosso app para seus amigos e familiares",
+      "minutesAgo": 180
+    },
+    {
+      "id": "n004",
+      "type": "reward",
+      "title": "Disponibilizamos mais 30 dias grátis para você",
+      "minutesAgo": 300
+    },
+    {
+      "id": "n005",
+      "type": "alert",
+      "title": "Atualize seus dados cadastrais e mantenha a segurança da conta",
+      "minutesAgo": 1440
+    }
+  ],
+  "searchHistory": [
+    "Arroz Tio João 5kg",
+    "Feijão Azulão 1kg tipo 1",
+    "Bandeja de ovos dúzia Stragliotto",
+    "Macarrão instantâneo Cup Noodles 68gr"
+  ]
+}

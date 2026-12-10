@@ -1,0 +1,395 @@
+{
+  "@@locale": "en",
+  "appTitle": "HelpLocal",
+  "loginTitle": "Welcome back",
+  "loginSubtitle": "Sign in to compare prices and save",
+  "cpfHint": "CPF",
+  "passwordHint": "Password",
+  "enter": "SIGN IN",
+  "forgotPassword": "Forgot password",
+  "createAccount": "Create account",
+  "registerTitle": "Create account",
+  "registerSubtitle": "It takes less than a minute",
+  "fullNameHint": "Full name",
+  "emailHint": "Email",
+  "birthDateHint": "Date of birth",
+  "stateHint": "State",
+  "cityHint": "City",
+  "whatsappHint": "WhatsApp",
+  "genderHint": "Gender",
+  "genderFemale": "Female",
+  "genderMale": "Male",
+  "genderOther": "Other",
+  "genderNotSay": "Prefer not to say",
+  "createPasswordHint": "Create password",
+  "confirmPasswordHint": "Confirm password",
+  "registerButton": "CREATE ACCOUNT",
+  "alreadyHaveAccount": "I already have an account",
+  "recoverTitle": "Recover access",
+  "recoverSubtitle": "Enter your email, phone or CPF. If an account exists, we will send a code to the associated email",
+  "registeredEmailHint": "Email, phone or CPF",
+  "recoverButton": "SEND CODE",
+  "backToLogin": "Back to sign in",
+  "otpTitle": "Verification code",
+  "loginIdentifierHint": "Email or phone",
+  "invalidIdentifier": "Invalid email or phone",
+  "otpSubtitleGeneric": "If an account exists, we sent a 6-digit code to the associated email",
+  "otpInvalid": "Invalid or expired code",
+  "emailUnverifiedBanner": "Confirm your email to rate markets and use the cart.",
+  "emailUnverifiedResend": "Resend",
+  "emailVerificationSent": "Confirmation email sent again. Check your inbox.",
+  "fieldPhone": "Phone",
+  "otpResendIn": "Resend in {seconds}s",
+  "@otpResendIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "otpVerify": "VERIFY",
+  "otpResend": "Resend code",
+  "otpResent": "Code sent again!",
+  "newPasswordTitle": "New password",
+  "newPasswordSubtitle": "Create a new password for your account",
+  "newPasswordHint": "New password",
+  "savePassword": "SAVE PASSWORD",
+  "passwordChanged": "Password changed successfully. Sign in with your new password.",
+  "requiredField": "Required field",
+  "invalidCpf": "Invalid CPF",
+  "invalidEmail": "Invalid email",
+  "invalidBirthDate": "Invalid date",
+  "invalidPhone": "Invalid number",
+  "passwordTooShort": "At least 8 characters",
+  "passwordsDontMatch": "Passwords don't match",
+  "invalidCode": "Invalid code",
+  "invalidCredentials": "Incorrect email/phone or password",
+  "retry": "Try again",
+  "openNow": "Open now",
+  "closedNow": "Closed now",
+  "daySun": "Sun",
+  "dayMon": "Mon",
+  "dayTue": "Tue",
+  "dayWed": "Wed",
+  "dayThu": "Thu",
+  "dayFri": "Fri",
+  "daySat": "Sat",
+  "emailUnverifiedAction": "Resend email",
+  "emailUnverifiedWrite": "Confirm your email to do this.",
+  "missingApiConfigTitle": "Missing configuration",
+  "missingApiConfigBody": "This build has no API_BASE_URL. Run the app with --dart-define=API_BASE_URL=http://localhost/api/v2 (see README).",
+  "cartSyncError": "Could not sync the cart. Please try again.",
+  "loadError": "Could not load. Check your connection.",
+  "missingItemsCount": "{n} missing items",
+  "@missingItemsCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "loadMore": "Load more",
+  "marketUnavailableTitle": "Place unavailable",
+  "marketUnavailableBody": "This place is no longer available on HelpLocal.",
+  "editData": "Edit details",
+  "saveChanges": "SAVE",
+  "profileSaved": "Details updated.",
+  "useCurrentLocation": "Use my current location",
+  "locationCaptured": "Location captured.",
+  "pickOnMap": "Pick on the map",
+  "pickOnMapTitle": "Choose location",
+  "pickOnMapHint": "Drag the map until the pin sits on the place you want.",
+  "confirmLocation": "CONFIRM LOCATION",
+  "compareNear": "Compare near",
+  "compareNearShort": "Near",
+  "compareNearCurrent": "Current location",
+  "compareNearAddress": "My address",
+  "compareNearPicked": "Point on map",
+  "locationStale": "Your address changed, but the saved location is still the old one. Update it so markets are sorted from your new address.",
+  "locationUnavailable": "Could not get your location.",
+  "fieldStreet": "Street",
+  "fieldNumber": "Number",
+  "fieldDistrict": "District",
+  "fieldCep": "Postal code",
+  "emailNotEditable": "Email cannot be changed.",
+  "changePasswordTitle": "Change password",
+  "currentPasswordHint": "Current password",
+  "newPasswordFieldHint": "New password",
+  "wrongCurrentPassword": "Current password is incorrect.",
+  "passwordChangedOk": "Password changed successfully.",
+  "connectionError": "No internet connection. Please try again.",
+  "invalidCep": "Invalid postal code",
+  "genericError": "Something went wrong. Please try again.",
+  "orDivider": "or",
+  "socialComingSoon": "Social sign-in coming soon",
+  "navHome": "Home",
+  "navPlaces": "Places",
+  "navSearch": "Search",
+  "navCart": "Cart",
+  "navAlerts": "Alerts",
+  "shortcutProducts": "Products",
+  "shortcutFuel": "Fuel",
+  "nearbyMarkets": "Markets near you",
+  "searchProductsHint": "Search products",
+  "lastSearches": "Recent searches",
+  "clearHistory": "Clear history",
+  "allCategories": "All",
+  "noResultsTitle": "No products found",
+  "noResultsBody": "Try another term or scan the barcode.",
+  "fromPrice": "from {price}",
+  "@fromPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "addedToCart": "{product} added to cart",
+  "@addedToCart": {
+    "placeholders": {
+      "product": {
+        "type": "String"
+      }
+    }
+  },
+  "agoMinutes": "{n} min",
+  "@agoMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "agoHours": "{n} h",
+  "@agoHours": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "agoDays": "{n} days",
+  "@agoDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pricesFreshness": "Prices updated {ago} ago",
+  "@pricesFreshness": {
+    "placeholders": {
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
+  "actionCall": "Call",
+  "actionDirections": "Directions",
+  "actionShare": "Share",
+  "pricesAtMarket": "Prices at this market",
+  "searchInMarketHint": "Search this market",
+  "mapMarketsChip": "Markets",
+  "mapStationsChip": "Stations",
+  "mapNothingVisible": "No places match these filters.",
+  "detailPickCompare": "Select items in the cart and tap COMPARE to see the markets here.",
+  "detailPickSetting": "Choose an option on the left.",
+  "detailNotifSettings": "Notification preferences show up here.",
+  "useMyLocation": "Use my location",
+  "stopMyLocation": "Stop following my location",
+  "locationDenied": "Location permission denied — using your address",
+  "mapTools": "Map tools",
+  "mapZoomIn": "Zoom in",
+  "mapZoomOut": "Zoom out",
+  "mapRecenter": "Recenter",
+  "mapSearch": "Search the map",
+  "mapSearchHint": "Market or station name",
+  "mapSearchEmpty": "No place found",
+  "mapSatellite": "Satellite",
+  "mapNormal": "Standard map",
+  "mapTraffic": "Traffic (coming soon)",
+  "routeButton": "Route",
+  "viewProfile": "View profile",
+  "routeError": "Could not calculate the route",
+  "routeSummary": "{km} km · {min} min by car",
+  "@routeSummary": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      },
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "sortByName": "Name (A–Z)",
+  "sortCheapest": "Lowest price",
+  "sortExpensive": "Highest price",
+  "onlyBestHere": "Cheapest here",
+  "fuelAtStation": "Fuel at this station",
+  "rateMarket": "Rate",
+  "rateSheetTitle": "Rate {name}",
+  "@rateSheetTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sendRating": "SUBMIT RATING",
+  "thanksRating": "Thanks for your rating!",
+  "yourRating": "Your rating: {n} of 5",
+  "@yourRating": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "featureComingSoon": "Coming soon",
+  "timeAgo": "{ago} ago",
+  "@timeAgo": {
+    "placeholders": {
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
+  "notifClearAll": "Clear notifications ({n})",
+  "@notifClearAll": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "notifEmpty": "No notifications here!",
+  "notifDelete": "Delete",
+  "notifSettingsTitle": "Notification permissions",
+  "notifNewFeatures": "New feature announcements",
+  "notifNewsletter": "HelpLocal newsletter",
+  "notifOffers": "Deals and promotions",
+  "notifRewards": "HelpLocal rewards",
+  "notifSounds": "Notification sounds",
+  "pushDeviceToggle": "Notifications on this device",
+  "pushStatusOn": "On",
+  "pushStatusOff": "Off",
+  "pushStatusDenied": "Blocked in your phone settings",
+  "pushStatusUnsupported": "Not available on this device",
+  "pushOpenSettings": "Open settings",
+  "pushCategories": "CATEGORIES",
+  "pushCategoriesHint": "No push until you turn it on above. Categories still apply to the notifications list.",
+  "pushRegisterError": "Couldn't turn notifications on. Please try again.",
+  "profileTitle": "Profile",
+  "myData": "My data",
+  "myAddresses": "My addresses",
+  "changePassword": "Change password",
+  "shareApp": "Share app",
+  "language": "Language",
+  "languageSystem": "System",
+  "languagePt": "Português",
+  "languageEn": "English",
+  "rateApp": "Rate HelpLocal",
+  "suggestions": "Suggestions",
+  "faq": "FAQ",
+  "contactUs": "Contact us",
+  "policies": "Terms of use and privacy",
+  "about": "About",
+  "aboutBody": "Compare prices across local markets and fuel stations and save on every purchase.",
+  "versionLabel": "Version {v}",
+  "@versionLabel": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "signOut": "Sign out",
+  "signOutConfirm": "Do you want to sign out?",
+  "cancel": "Cancel",
+  "fieldName": "Name",
+  "fieldEmail": "Email",
+  "fieldBirthDate": "Date of birth",
+  "fieldLocation": "City/State",
+  "fieldWhatsapp": "WhatsApp",
+  "fieldGender": "Gender",
+  "cartEmptyTitle": "Your cart is empty",
+  "cartEmptyBody": "Search for products and add them to compare prices across markets.",
+  "goSearchProducts": "SEARCH PRODUCTS",
+  "selectAll": "All",
+  "totalItemsLabel": "Total: {count} items",
+  "@totalItemsLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "compareButton": "COMPARE",
+  "compareTitle": "Comparison",
+  "compareSummary": "{items} items compared across {markets} markets",
+  "@compareSummary": {
+    "placeholders": {
+      "items": {
+        "type": "int"
+      },
+      "markets": {
+        "type": "int"
+      }
+    }
+  },
+  "youSave": "You save {amount} by choosing the cheapest",
+  "@youSave": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bestLabel": "CHEAPEST",
+  "compareHistoryButton": "Comparison history ({count})",
+  "@compareHistoryButton": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "compareHistoryTitle": "Comparison history",
+  "compareHistoryEntry": "{items} items · best: {market} · {total}",
+  "@compareHistoryEntry": {
+    "placeholders": {
+      "items": {
+        "type": "int"
+      },
+      "market": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "scanTitle": "Scan barcode",
+  "scanHint": "Point at the product barcode",
+  "underConstructionTitle": "Under construction",
+  "underConstructionBody": "This screen arrives in an upcoming roadmap phase.",
+  "homeTitle": "Home",
+  "homeWelcome": "Hi, {name}!",
+  "@homeWelcome": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homePlaceholder": "The home screen arrives in Phase 3 of the roadmap. Use the corner shortcut to open the design system.",
+  "logout": "Sign out",
+  "designSystem": "Design system",
+  "gpsDenied": "Location permission denied.",
+  "gpsDeniedForever": "Location is blocked for this app. Enable it in settings.",
+  "gpsOff": "Device location is turned off.",
+  "openSettings": "Open settings",
+  "rateStars": "{count, plural, =1{1 star} other{{count} stars}}",
+  "@rateStars": {"placeholders": {"count": {"type": "int"}}}
+}

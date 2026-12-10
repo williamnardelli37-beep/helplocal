@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Análise e testes
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          # Manter em sincronia com o .fvmrc
+          flutter-version: 3.44.4
+          cache: true
+
+      - name: Dependências
+        run: flutter pub get
+
+      - name: Base mock em sincronia com o gerador
+        run: |
+          if [ -f tool/generate_mock_db.py ]; then
+            python3 tool/generate_mock_db.py
+            git diff --exit-code test/fixtures/db.json \
+              || { echo '::error::test/fixtures/db.json difere do gerador — corre python3 tool/generate_mock_db.py e commita'; exit 1; }
+          fi
+
+      - name: Análise estática
+        run: flutter analyze
+
+      - name: Testes
+        run: flutter test

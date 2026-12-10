@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "HelpLocal (API · simulador iOS)",
+      "request": "launch",
+      "type": "dart",
+      "toolArgs": ["--dart-define=API_BASE_URL=http://localhost/api/v2"]
+    },
+    {
+      "name": "HelpLocal (API · emulador Android)",
+      "request": "launch",
+      "type": "dart",
+      "toolArgs": ["--dart-define=API_BASE_URL=http://10.0.2.2/api/v2"]
+    }
+  ]
+}

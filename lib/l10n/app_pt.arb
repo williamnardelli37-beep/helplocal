@@ -1,0 +1,395 @@
+{
+  "@@locale": "pt",
+  "appTitle": "HelpLocal",
+  "loginTitle": "Bem-vindo de volta",
+  "loginSubtitle": "Entre para comparar preços e economizar",
+  "cpfHint": "CPF",
+  "passwordHint": "Senha",
+  "enter": "ENTRAR",
+  "forgotPassword": "Esqueci a senha",
+  "createAccount": "Criar conta",
+  "registerTitle": "Criar conta",
+  "registerSubtitle": "Leva menos de um minuto",
+  "fullNameHint": "Nome completo",
+  "emailHint": "Email",
+  "birthDateHint": "Data de nascimento",
+  "stateHint": "Estado",
+  "cityHint": "Cidade",
+  "whatsappHint": "WhatsApp",
+  "genderHint": "Gênero",
+  "genderFemale": "Feminino",
+  "genderMale": "Masculino",
+  "genderOther": "Outro",
+  "genderNotSay": "Prefiro não dizer",
+  "createPasswordHint": "Criar senha",
+  "confirmPasswordHint": "Confirmar senha",
+  "registerButton": "CRIAR CONTA",
+  "alreadyHaveAccount": "Já tenho conta",
+  "recoverTitle": "Recuperar acesso",
+  "recoverSubtitle": "Informe seu email, telefone ou CPF. Se existir uma conta, enviaremos um código para o email associado",
+  "registeredEmailHint": "Email, telefone ou CPF",
+  "recoverButton": "ENVIAR CÓDIGO",
+  "backToLogin": "Voltar ao login",
+  "otpTitle": "Código de verificação",
+  "loginIdentifierHint": "Email ou telefone",
+  "invalidIdentifier": "Email ou telefone inválido",
+  "otpSubtitleGeneric": "Se existir uma conta, enviamos um código de 6 dígitos para o email associado",
+  "otpInvalid": "Código inválido ou expirado",
+  "emailUnverifiedBanner": "Confirme seu email para avaliar mercados e usar o carrinho.",
+  "emailUnverifiedResend": "Reenviar",
+  "emailVerificationSent": "Email de confirmação reenviado. Verifique sua caixa de entrada.",
+  "fieldPhone": "Telefone",
+  "otpResendIn": "Reenviar em {seconds}s",
+  "@otpResendIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "otpVerify": "VERIFICAR",
+  "otpResend": "Reenviar código",
+  "otpResent": "Código reenviado!",
+  "newPasswordTitle": "Nova senha",
+  "newPasswordSubtitle": "Crie uma senha nova para a sua conta",
+  "newPasswordHint": "Nova senha",
+  "savePassword": "GUARDAR SENHA",
+  "passwordChanged": "Senha alterada com sucesso. Entre com a nova senha.",
+  "requiredField": "Campo obrigatório",
+  "invalidCpf": "CPF inválido",
+  "invalidEmail": "Email inválido",
+  "invalidBirthDate": "Data inválida",
+  "invalidPhone": "Número inválido",
+  "passwordTooShort": "Mínimo de 8 caracteres",
+  "passwordsDontMatch": "As senhas não coincidem",
+  "invalidCode": "Código inválido",
+  "invalidCredentials": "Email/telefone ou senha incorretos",
+  "retry": "Tentar novamente",
+  "openNow": "Aberto agora",
+  "closedNow": "Fechado agora",
+  "daySun": "Dom",
+  "dayMon": "Seg",
+  "dayTue": "Ter",
+  "dayWed": "Qua",
+  "dayThu": "Qui",
+  "dayFri": "Sex",
+  "daySat": "Sáb",
+  "emailUnverifiedAction": "Reenviar email",
+  "emailUnverifiedWrite": "Confirme seu email para fazer isso.",
+  "missingApiConfigTitle": "Configuração em falta",
+  "missingApiConfigBody": "Esta build não tem API_BASE_URL. Corra a app com --dart-define=API_BASE_URL=http://localhost/api/v2 (ver README).",
+  "cartSyncError": "Não foi possível sincronizar o carrinho. Tente novamente.",
+  "loadError": "Não foi possível carregar. Verifique a ligação.",
+  "missingItemsCount": "{n} itens em falta",
+  "@missingItemsCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "loadMore": "Carregar mais",
+  "marketUnavailableTitle": "Estabelecimento indisponível",
+  "marketUnavailableBody": "Este estabelecimento já não está disponível na HelpLocal.",
+  "editData": "Editar dados",
+  "saveChanges": "GUARDAR",
+  "profileSaved": "Dados actualizados.",
+  "useCurrentLocation": "Usar a minha localização actual",
+  "locationCaptured": "Localização capturada.",
+  "pickOnMap": "Escolher no mapa",
+  "pickOnMapTitle": "Escolher localização",
+  "pickOnMapHint": "Arraste o mapa até o pino ficar sobre o local pretendido.",
+  "confirmLocation": "CONFIRMAR LOCALIZAÇÃO",
+  "compareNear": "Comparar perto de",
+  "compareNearShort": "Perto de",
+  "compareNearCurrent": "Localização actual",
+  "compareNearAddress": "Minha morada",
+  "compareNearPicked": "Ponto no mapa",
+  "locationStale": "A morada mudou, mas a localização guardada ainda é a da morada anterior. Actualize-a para os mercados serem ordenados pela nova morada.",
+  "locationUnavailable": "Não foi possível obter a localização.",
+  "fieldStreet": "Rua",
+  "fieldNumber": "Número",
+  "fieldDistrict": "Bairro",
+  "fieldCep": "CEP",
+  "emailNotEditable": "O email não pode ser alterado.",
+  "changePasswordTitle": "Alterar senha",
+  "currentPasswordHint": "Senha actual",
+  "newPasswordFieldHint": "Nova senha",
+  "wrongCurrentPassword": "Senha actual incorrecta.",
+  "passwordChangedOk": "Senha alterada com sucesso.",
+  "connectionError": "Sem ligação à internet. Tente novamente.",
+  "invalidCep": "CEP inválido",
+  "genericError": "Algo correu mal. Tente novamente.",
+  "orDivider": "ou",
+  "socialComingSoon": "Login social disponível em breve",
+  "navHome": "Início",
+  "navPlaces": "Locais",
+  "navSearch": "Pesquisar",
+  "navCart": "Compras",
+  "navAlerts": "Notificações",
+  "shortcutProducts": "Produtos",
+  "shortcutFuel": "Combustível",
+  "nearbyMarkets": "Mercados perto de você",
+  "searchProductsHint": "Pesquisar produtos",
+  "lastSearches": "Últimas pesquisas",
+  "clearHistory": "Limpar histórico",
+  "allCategories": "Tudo",
+  "noResultsTitle": "Nenhum produto encontrado",
+  "noResultsBody": "Tente outro termo ou leia o código de barras.",
+  "fromPrice": "desde {price}",
+  "@fromPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "addedToCart": "{product} adicionado ao carrinho",
+  "@addedToCart": {
+    "placeholders": {
+      "product": {
+        "type": "String"
+      }
+    }
+  },
+  "agoMinutes": "{n} min",
+  "@agoMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "agoHours": "{n} h",
+  "@agoHours": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "agoDays": "{n} dias",
+  "@agoDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pricesFreshness": "Preços atualizados há {ago}",
+  "@pricesFreshness": {
+    "placeholders": {
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
+  "actionCall": "Ligar",
+  "actionDirections": "Como chegar",
+  "actionShare": "Partilhar",
+  "pricesAtMarket": "Preços neste mercado",
+  "searchInMarketHint": "Pesquisar neste mercado",
+  "mapMarketsChip": "Mercados",
+  "mapStationsChip": "Postos",
+  "mapNothingVisible": "Nenhum estabelecimento com estes filtros.",
+  "detailPickCompare": "Seleccione os itens no carrinho e toque em COMPARAR para ver os mercados aqui.",
+  "detailPickSetting": "Escolha uma opção à esquerda.",
+  "detailNotifSettings": "As preferências de notificações aparecem aqui.",
+  "useMyLocation": "Usar minha localização",
+  "stopMyLocation": "Parar de seguir minha localização",
+  "locationDenied": "Sem permissão de localização — usando seu endereço",
+  "mapTools": "Ferramentas do mapa",
+  "mapZoomIn": "Aproximar",
+  "mapZoomOut": "Afastar",
+  "mapRecenter": "Recentrar",
+  "mapSearch": "Pesquisar no mapa",
+  "mapSearchHint": "Nome do mercado ou posto",
+  "mapSearchEmpty": "Nenhum estabelecimento encontrado",
+  "mapSatellite": "Satélite",
+  "mapNormal": "Mapa normal",
+  "mapTraffic": "Trânsito (em breve)",
+  "routeButton": "Rota",
+  "viewProfile": "Ver perfil",
+  "routeError": "Não foi possível calcular a rota",
+  "routeSummary": "{km} km · {min} min de carro",
+  "@routeSummary": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      },
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "sortByName": "Nome (A–Z)",
+  "sortCheapest": "Menor preço",
+  "sortExpensive": "Maior preço",
+  "onlyBestHere": "Mais baratos aqui",
+  "fuelAtStation": "Combustíveis neste posto",
+  "rateMarket": "Avaliar",
+  "rateSheetTitle": "Avaliar {name}",
+  "@rateSheetTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sendRating": "ENVIAR AVALIAÇÃO",
+  "thanksRating": "Obrigado pela sua avaliação!",
+  "yourRating": "Sua avaliação: {n} de 5",
+  "@yourRating": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "featureComingSoon": "Disponível em breve",
+  "timeAgo": "há {ago}",
+  "@timeAgo": {
+    "placeholders": {
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
+  "notifClearAll": "Limpar notificações ({n})",
+  "@notifClearAll": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "notifEmpty": "Não há notificações por aqui!",
+  "notifDelete": "Apagar",
+  "notifSettingsTitle": "Permissões de notificações",
+  "notifNewFeatures": "Avisos sobre novos recursos",
+  "notifNewsletter": "Informativo HelpLocal",
+  "notifOffers": "Avisos sobre ofertas e promoções",
+  "notifRewards": "Recompensas HelpLocal",
+  "notifSounds": "Sons de notificação",
+  "pushDeviceToggle": "Notificações neste dispositivo",
+  "pushStatusOn": "Activas",
+  "pushStatusOff": "Desligadas",
+  "pushStatusDenied": "Recusadas nas definições do telemóvel",
+  "pushStatusUnsupported": "Indisponível neste dispositivo",
+  "pushOpenSettings": "Abrir definições",
+  "pushCategories": "CATEGORIAS",
+  "pushCategoriesHint": "Sem push até activar acima. As categorias continuam a valer para a lista de notificações.",
+  "pushRegisterError": "Não foi possível activar as notificações. Tente novamente.",
+  "profileTitle": "Perfil",
+  "myData": "Meus dados",
+  "myAddresses": "Meus endereços",
+  "changePassword": "Alterar senha",
+  "shareApp": "Compartilhar app",
+  "language": "Idioma",
+  "languageSystem": "Sistema",
+  "languagePt": "Português",
+  "languageEn": "English",
+  "rateApp": "Avalie a HelpLocal",
+  "suggestions": "Sugestões",
+  "faq": "Perguntas e respostas",
+  "contactUs": "Fale conosco",
+  "policies": "Políticas de uso e privacidade",
+  "about": "Sobre",
+  "aboutBody": "Compare preços em mercados e postos da sua região e economize em cada compra.",
+  "versionLabel": "Versão {v}",
+  "@versionLabel": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "signOut": "Sair do aplicativo",
+  "signOutConfirm": "Deseja sair da sua conta?",
+  "cancel": "Cancelar",
+  "fieldName": "Nome",
+  "fieldEmail": "Email",
+  "fieldBirthDate": "Data de nascimento",
+  "fieldLocation": "Cidade/UF",
+  "fieldWhatsapp": "WhatsApp",
+  "fieldGender": "Gênero",
+  "cartEmptyTitle": "Seu carrinho está vazio",
+  "cartEmptyBody": "Pesquise produtos e adicione ao carrinho para comparar preços entre os mercados.",
+  "goSearchProducts": "PESQUISAR PRODUTOS",
+  "selectAll": "Tudo",
+  "totalItemsLabel": "Total: {count} itens",
+  "@totalItemsLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "compareButton": "COMPARAR",
+  "compareTitle": "Comparação",
+  "compareSummary": "{items} itens comparados em {markets} mercados",
+  "@compareSummary": {
+    "placeholders": {
+      "items": {
+        "type": "int"
+      },
+      "markets": {
+        "type": "int"
+      }
+    }
+  },
+  "youSave": "Você economiza {amount} escolhendo o mais barato",
+  "@youSave": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bestLabel": "MAIS BARATO",
+  "compareHistoryButton": "Histórico de comparações ({count})",
+  "@compareHistoryButton": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "compareHistoryTitle": "Histórico de comparações",
+  "compareHistoryEntry": "{items} itens · melhor: {market} · {total}",
+  "@compareHistoryEntry": {
+    "placeholders": {
+      "items": {
+        "type": "int"
+      },
+      "market": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "scanTitle": "Ler código de barras",
+  "scanHint": "Aponte para o código de barras do produto",
+  "underConstructionTitle": "Em construção",
+  "underConstructionBody": "Este ecrã chega numa próxima fase do roadmap.",
+  "homeTitle": "Início",
+  "homeWelcome": "Olá, {name}!",
+  "@homeWelcome": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homePlaceholder": "A home chega na Fase 3 do roadmap. Use o atalho no canto para ver o design system.",
+  "logout": "Sair",
+  "designSystem": "Design system",
+  "gpsDenied": "Sem permissão de localização.",
+  "gpsDeniedForever": "A localização está bloqueada para o app. Ative nas configurações.",
+  "gpsOff": "A localização do aparelho está desligada.",
+  "openSettings": "Abrir configurações",
+  "rateStars": "{count, plural, =1{1 estrela} other{{count} estrelas}}",
+  "@rateStars": {"placeholders": {"count": {"type": "int"}}}
+}

@@ -1,0 +1,90 @@
+name: helplocal_app
+description: "HelpLocal — app mobile (v2), reconstruído com a stack actualizada."
+publish_to: 'none'
+
+version: 2.0.0+1
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+
+  # UI / ícones
+  cupertino_icons: ^1.0.9
+  google_fonts: ^8.1.0
+  flutter_slidable: ^4.0.3
+  dots_indicator: ^4.0.1
+  carousel_slider: ^5.1.2
+
+  # Estado
+  flutter_riverpod: ^3.4.3
+
+  # Navegação
+  go_router: ^17.3.0
+
+  # Rede / dados
+  dio: ^5.10.0
+  shared_preferences: ^2.5.5
+
+  # Localização / mapas
+  flutter_map: ^8.3.1
+  latlong2: ^0.9.1
+  geolocator: ^14.0.3
+  permission_handler: ^12.0.3
+  routing_client_dart: ^1.0.8
+
+  # Utilitários
+  brasil_fields: ^1.19.0
+  url_launcher: ^6.3.2
+  flutter_secure_storage: ^11.1.1
+  firebase_core: ^4.15.0
+  firebase_messaging: ^16.7.0
+  flutter_local_notifications: ^22.3.1
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+  flutter_native_splash: ^2.4.8
+  flutter_launcher_icons: ^0.14.4
+  http_mock_adapter: ^0.6.1
+  alchemist: ^0.14.0
+
+# Configuração do splash screen nativo.
+# Após colocar o logo em assets/logo/, correr:
+#   flutter pub run flutter_native_splash:create
+flutter_native_splash:
+  color: "#66b2b2"
+  image: "assets/logo/sem_fundo.png"
+  android: true
+  ios: true
+
+# Ícones da app (Fase 2b, M-0). Ficheiros em assets/logo/ — hoje o
+# PROVISÓRIO (teal + carrinho, `flutter test tool/generate_provisional_logo.dart`);
+# quando o PO entregar os definitivos, substituir os dois PNG e correr:
+#   dart run flutter_launcher_icons
+flutter_launcher_icons:
+  image_path: "assets/logo/app_icon.png"
+  ios: true
+  remove_alpha_ios: true
+  android: "launcher_icon"
+  adaptive_icon_background: "#0FA3A8"
+  adaptive_icon_foreground: "assets/logo/app_icon_foreground.png"
+
+flutter:
+  uses-material-design: true
+  generate: true
+
+  assets:
+    - assets/logo/
+    # Sora e Manrope empacotadas (sem fetch em runtime) — AppFonts.
+    - assets/google_fonts/
+    - assets/publicidade/banners/
+    # Base fictícia do modo demo (sem API_BASE_URL) — ver
+    # lib/core/mock/demo_overrides.dart e README § Modo demo.
+    - assets/mock/db.json
