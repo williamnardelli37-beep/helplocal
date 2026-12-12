@@ -14,6 +14,7 @@ import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/product_tile.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../compare/application/compare_history_controller.dart';
+import '../../shopping/presentation/shopping_ai_panel.dart';
 import '../application/cart_controller.dart';
 
 /// Carrinho no servidor (E2) com estado optimista: checkbox de
@@ -84,6 +85,27 @@ class CartScreen extends ConsumerWidget {
     );
   }
 
+  Future<void> _confirmClear(BuildContext context, CartController controller) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Limpar minha lista?'),
+        content: const Text('Todos os produtos e quantidades serão removidos da lista.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Cancelar'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Limpar lista'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true) await controller.clear();
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
@@ -102,9 +124,19 @@ class CartScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.navCart),
+        title: const Text('Minha lista'),
         actions: [
-          // Ícone com contador: o rótulo por extenso cortava o título.
+          IconButton(
+            tooltip: 'Adicionar produtos',
+            onPressed: () => context.go(AppRoutes.search),
+            icon: const Icon(Icons.add_shopping_cart_rounded),
+          ),
+          if (cart.items.isNotEmpty)
+            IconButton(
+              tooltip: 'Limpar minha lista',
+              onPressed: () => _confirmClear(context, controller),
+              icon: const Icon(Icons.delete_sweep_outlined),
+            ),
           IconButton(
             tooltip: l10n.compareHistoryButton(history.length),
             onPressed: () => _openHistory(context, history),
@@ -119,10 +151,18 @@ class CartScreen extends ConsumerWidget {
         ],
       ),
       body: cart.items.isEmpty
-          ? Center(
-              child: Padding(
-                padding: const EdgeInsets.all(AppSpacing.xxxl),
-                child: Column(
+          ? SingleChildScrollView(
+              padding: const EdgeInsets.all(AppSpacing.lg),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  minHeight: MediaQuery.sizeOf(context).height -
+                      kToolbarHeight - MediaQuery.paddingOf(context).vertical -
+                      AppSpacing.xxl,
+                ),
+                child: Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(AppSpacing.md),
+                    child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Container(
@@ -145,6 +185,11 @@ class CartScreen extends ConsumerWidget {
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: AppSpacing.xl),
+                    const ShoppingAiPanel(
+                      title: 'Assistente de compras',
+                      message: 'Adicione produtos à sua cesta. A mesma IA da comparação vai avaliar os preços e a cesta completa; a distância será usada para desempatar e indicar onde compensa comprar.',
+                    ),
+                    const SizedBox(height: AppSpacing.xl),
                     AppButton(
                       label: l10n.goSearchProducts,
                       variant: AppButtonVariant.tonal,
@@ -153,6 +198,8 @@ class CartScreen extends ConsumerWidget {
                       onPressed: () => context.go(AppRoutes.search),
                     ),
                   ],
+                    ),
+                  ),
                 ),
               ),
             )
@@ -165,19 +212,38 @@ class CartScreen extends ConsumerWidget {
                       top: AppSpacing.screen,
                       bottom: AppSpacing.screen,
                     ),
-                    itemCount: cart.items.length,
+                    itemCount: cart.items.length + 1,
                     separatorBuilder: (_, _) =>
                         const SizedBox(height: AppSpacing.md),
                     itemBuilder: (context, i) {
-                      final item = cart.items[i];
+                      if (i == 0) {
+                        return ShoppingAiPanel(
+                          title: 'Assistente de compras',
+                          message: 'A mesma IA analisa sua cesta na comparação, considera o preço total e a cesta completa; usa a distância para desempatar e indicar qual mercado compensa mais.',
+                          actionLabel: 'Analisar minha cesta',
+                          onAction: cart.selectedItems.isEmpty
+                              ? null
+                              : () => context.openDetail(AppRoutes.compare),
+                        );
+                      }
+                      final item = cart.items[i - 1];
                       final id = item.productId;
                       return CartItemTile(
+                        productId: id,
                         name: item.product.name,
                         imageUrl: item.product.imageUrl,
+                        subtitle: [
+                          if (item.product.sourceLabel?.isNotEmpty == true)
+                            item.product.sourceLabel!,
+                          if (item.product.minPrice != null)
+                            formatCents(moneyToCents(item.product.minPrice)),
+                        ].join(' • '),
+                        localOnly: item.localOnly,
                         quantity: item.quantity,
                         selected: cart.selected.contains(id),
-                        onSelectedChanged: (_) =>
-                            controller.toggleSelected(id),
+                        onSelectedChanged: item.localOnly
+                            ? (_) {}
+                            : (_) => controller.toggleSelected(id),
                         onQuantityChanged: (qty) =>
                             controller.setQuantity(id, qty),
                         onDelete: () => controller.remove(id),

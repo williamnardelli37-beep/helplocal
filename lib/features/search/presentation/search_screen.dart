@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/layout/adaptive_grid.dart';
 import '../../../core/layout/content_width.dart';
@@ -19,6 +20,7 @@ import '../../../core/widgets/async_error_view.dart';
 import '../../../core/widgets/product_tile.dart';
 import '../../../core/widgets/scanner_frame.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../ai_search/ai_search_client.dart';
 import '../../cart/application/cart_controller.dart';
 import '../../catalog/application/catalog_providers.dart';
 import '../../catalog/domain/product.dart';
@@ -130,7 +132,16 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     }
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.navSearch)),
+      appBar: AppBar(
+        title: Text(l10n.navSearch),
+        actions: [
+          IconButton(
+            tooltip: 'Buscar produtos online',
+            onPressed: () => context.push('/ia'),
+            icon: const Icon(Icons.travel_explore_rounded),
+          ),
+        ],
+      ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -257,6 +268,16 @@ class _ResultsList extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // A pesquisa ao vivo é a fonte única de resultados textuais em todo o app.
+    // Categorias sem termo continuam usando o catálogo configurado da API.
+    final onlineQuery = (query.ean ?? query.q).trim();
+    if (onlineQuery.isNotEmpty) {
+      return _OnlineResultsList(
+        query: onlineQuery,
+        quantities: quantities,
+        onQuantityChanged: onQuantityChanged,
+      );
+    }
     final l10n = AppLocalizations.of(context);
     final results = ref.watch(productSearchProvider(query));
 
@@ -349,6 +370,84 @@ class _ResultsList extends ConsumerWidget {
       ..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(content: Text(l10n.addedToCart(product.name))));
   }
+}
+
+/// Resultados da pesquisa ao vivo local, convertidos para o modelo do carrinho.
+class _OnlineResultsList extends ConsumerWidget {
+  const _OnlineResultsList({
+    required this.query,
+    required this.quantities,
+    required this.onQuantityChanged,
+  });
+
+  final String query;
+  final Map<int, int> quantities;
+  final void Function(int productId, int qty) onQuantityChanged;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final result = ref.watch(aiProductSearchProvider(query));
+    return result.when(
+      loading: () => const Center(child: CircularProgressIndicator()),
+      error: (error, _) => AsyncErrorView(
+        error: error,
+        onRetry: () => ref.invalidate(aiProductSearchProvider(query)),
+      ),
+      data: (items) {
+        if (items.isEmpty) {
+          return const Center(
+            child: Padding(
+              padding: EdgeInsets.all(24),
+              child: Text(
+                'Nenhum produto correspondente foi encontrado nas fontes online.',
+                textAlign: TextAlign.center,
+              ),
+            ),
+          );
+        }
+        final products = items.map(_toCartProduct).toList(growable: false);
+        return ListView.separated(
+          padding: contentPadding(context,
+              bottom: AppSpacing.xxl, maxWidth: AppLayout.maxGridWidth),
+          itemCount: items.length,
+          separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.md),
+          itemBuilder: (context, index) {
+            final item = items[index];
+            final product = products[index];
+            final qty = quantities[product.id] ?? 1;
+            final price = item.price == null
+                ? item.source
+                : 'R\$ ${item.price!.toStringAsFixed(2).replaceAll('.', ',')} • ${item.source}';
+            return ProductTile(
+              name: item.title,
+              imageUrl: item.image,
+              caption: price,
+              quantity: qty,
+              onQuantityChanged: (value) =>
+                  onQuantityChanged(product.id, value),
+              onAdd: () {
+                ref.read(cartControllerProvider.notifier).add(product, qty, localOnly: true);
+                ref.read(searchHistoryProvider.notifier).add(product.name);
+                ScaffoldMessenger.of(context)
+                  ..hideCurrentSnackBar()
+                  ..showSnackBar(SnackBar(
+                    content: Text('${product.name} adicionado ao carrinho'),
+                  ));
+              },
+            );
+          },
+        );
+      },
+    );
+  }
+
+  Product _toCartProduct(AiProduct item) => Product(
+        id: externalCartProductId('${item.source}|${item.id}'),
+        name: item.title,
+        imageUrl: item.image,
+        minPrice: item.price?.toStringAsFixed(2),
+        sourceLabel: item.source,
+      );
 }
 
 // ── Scanner (simulado) ───────────────────────────────────────────────────

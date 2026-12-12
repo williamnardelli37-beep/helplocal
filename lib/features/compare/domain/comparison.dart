@@ -34,7 +34,7 @@ class MissingItem {
   const MissingItem({required this.id, required this.name});
 
   factory MissingItem.fromJson(Map<String, dynamic> json) => MissingItem(
-        id: (json['id'] as num).toInt(),
+        id: (json['id'] as num?)?.toInt() ?? 0,
         name: json['name'] as String,
       );
 

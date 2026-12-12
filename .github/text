@@ -3,4 +3,4 @@ rm -rf helplocal-final
 unzip -o helplocal-mobile-funcional.zip -d helplocal-final
 cd helplocal-final/mobile-main
 flutter pub get
-python3 run_app.py
+./run_app.sh

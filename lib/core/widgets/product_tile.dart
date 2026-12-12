@@ -158,9 +158,15 @@ class CartItemTile extends StatelessWidget {
     required this.onSelectedChanged,
     required this.onQuantityChanged,
     required this.onDelete,
+    this.productId,
+    this.localOnly = false,
+    this.subtitle,
     this.imageUrl,
   });
 
+  final int? productId;
+  final bool localOnly;
+  final String? subtitle;
   final String name;
   final int quantity;
   final bool selected;
@@ -171,10 +177,71 @@ class CartItemTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final narrow = cardWidthOf(context) < 390;
+    final checkbox = Checkbox(
+      value: selected,
+      onChanged: localOnly ? null : (v) => onSelectedChanged(v ?? false),
+      activeColor: AppColors.teal,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(6),
+      ),
+    );
+    final thumb = ProductThumb(
+      imageUrl: imageUrl,
+      size: 52,
+      semanticLabel: name,
+    );
+    final details = Expanded(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            name,
+            style: AppTypography.bodyStrong,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+          ),
+          if (subtitle != null && subtitle!.isNotEmpty) ...[
+            const SizedBox(height: 3),
+            Text(
+              subtitle!,
+              style: AppTypography.caption.copyWith(color: AppColors.grey),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ],
+          if (localOnly) ...[
+            const SizedBox(height: 3),
+            Text(
+              'Salvo somente nesta lista',
+              style: AppTypography.caption.copyWith(color: AppColors.grey),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ],
+        ],
+      ),
+    );
+    final controls = Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        QuantityStepper(value: quantity, onChanged: onQuantityChanged),
+        const SizedBox(width: AppSpacing.xs),
+        IconButton(
+          tooltip: 'Remover definitivamente da lista',
+          visualDensity: VisualDensity.compact,
+          onPressed: onDelete,
+          icon: const Icon(Icons.delete_outline_rounded,
+              color: AppColors.error),
+        ),
+      ],
+    );
+
     return ClipRRect(
       borderRadius: BorderRadius.circular(AppRadius.lg),
       child: Slidable(
-        key: ValueKey(name),
+        key: ValueKey(productId ?? name),
         endActionPane: ActionPane(
           motion: const ScrollMotion(),
           extentRatio: 0.28,
@@ -189,31 +256,30 @@ class CartItemTile extends StatelessWidget {
           ],
         ),
         child: Container(
-          padding: const EdgeInsets.all(AppSpacing.lg),
+          padding: const EdgeInsets.all(AppSpacing.md),
           color: AppColors.surface,
-          child: Row(
-            children: [
-              Checkbox(
-                value: selected,
-                onChanged: (v) => onSelectedChanged(v ?? false),
-                activeColor: AppColors.teal,
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(6)),
-              ),
-              ProductThumb(imageUrl: imageUrl, size: 52, semanticLabel: name),
-              const SizedBox(width: AppSpacing.md),
-              Expanded(
-                child: Text(
-                  name,
-                  style: AppTypography.bodyStrong,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
+          child: narrow
+              ? Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(
+                      children: [checkbox, thumb,
+                        const SizedBox(width: AppSpacing.md), details],
+                    ),
+                    const Divider(height: AppSpacing.lg),
+                    Align(alignment: Alignment.centerRight, child: controls),
+                  ],
+                )
+              : Row(
+                  children: [
+                    checkbox,
+                    thumb,
+                    const SizedBox(width: AppSpacing.md),
+                    details,
+                    const SizedBox(width: AppSpacing.sm),
+                    controls,
+                  ],
                 ),
-              ),
-              const SizedBox(width: AppSpacing.md),
-              QuantityStepper(value: quantity, onChanged: onQuantityChanged),
-            ],
-          ),
         ),
       ),
     );

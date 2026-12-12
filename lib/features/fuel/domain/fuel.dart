@@ -7,7 +7,7 @@ class FuelType {
   const FuelType({required this.id, required this.slug, required this.name});
 
   factory FuelType.fromJson(Map<String, dynamic> json) => FuelType(
-        id: (json['id'] as num).toInt(),
+        id: (json['id'] as num?)?.toInt() ?? 0,
         slug: json['slug'] as String,
         name: json['name'] as String,
       );

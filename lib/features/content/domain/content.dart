@@ -10,7 +10,7 @@ class Banner {
   });
 
   factory Banner.fromJson(Map<String, dynamic> json) => Banner(
-        id: (json['id'] as num).toInt(),
+        id: (json['id'] as num?)?.toInt() ?? 0,
         title: json['title'] as String,
         tag: json['tag'] as String?,
         imageUrl: json['image_url'] as String?,
@@ -124,7 +124,7 @@ class AppNotification {
     final typeInfo = json['type_info'];
     final type = _text(json['type']);
     return AppNotification(
-      id: (json['id'] as num).toInt(),
+      id: (json['id'] as num?)?.toInt() ?? 0,
       type: typeInfo is Map<String, dynamic>
           ? NotificationTypeInfo.fromJson(typeInfo, fallbackKey: type)
           : NotificationTypeInfo.legacy(type),

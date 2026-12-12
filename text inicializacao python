@@ -1,0 +1,4 @@
+flutter pub get
+flutter test test/fuel_discovery_test.dart
+flutter test
+./run_app.sh

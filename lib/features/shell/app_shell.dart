@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -16,8 +18,8 @@ import '../markets/application/markets_providers.dart';
 import '../push/application/push_controller.dart';
 
 /// Casca autenticada do app: mantém o estado de cada separador
-/// (IndexedStack) e a navegação de 5 destinos: barra em baixo nos
-/// telefones, rail à esquerda em tablets e dobráveis abertos.
+/// (IndexedStack) e navegação principal: barra em baixo nos telefones,
+/// rail à esquerda em tablets e dobráveis abertos. A lista fica dentro da Pesquisa.
 ///
 /// Refresca os mercados próximos ao entrar em Início/Locais e ao voltar do
 /// segundo plano — esses ecrãs nunca são desmontados.
@@ -60,7 +62,8 @@ class _AppShellState extends ConsumerState<AppShell> {
 
   void _onDestinationSelected(int i) {
     if (i == _homeIndex || i == _placesIndex) _refreshNearby();
-    widget.shell.goBranch(i, initialLocation: i == widget.shell.currentIndex);
+    final branch = [0, 1, 2, 4][i];
+    widget.shell.goBranch(branch, initialLocation: branch == widget.shell.currentIndex);
   }
 
   @override
@@ -75,22 +78,12 @@ class _AppShellState extends ConsumerState<AppShell> {
           label: Text('$count'),
           child: Icon(icon),
         );
+    // A lista agora fica dentro da Pesquisa; não existe mais destino Compras.
     final destinations = [
-      (Icons.home_outlined, Icons.home_rounded, l10n.navHome, 0),
-      (Icons.place_outlined, Icons.place_rounded, l10n.navPlaces, 0),
-      (Icons.search_rounded, Icons.search_rounded, l10n.navSearch, 0),
-      (
-        Icons.shopping_cart_outlined,
-        Icons.shopping_cart_rounded,
-        l10n.navCart,
-        cartCount
-      ),
-      (
-        Icons.notifications_outlined,
-        Icons.notifications_rounded,
-        l10n.navAlerts,
-        notifCount
-      ),
+      (Icons.home_outlined, Icons.home_rounded, l10n.navHome, 0, 0),
+      (Icons.place_outlined, Icons.place_rounded, l10n.navPlaces, 0, 1),
+      (Icons.search_rounded, Icons.search_rounded, l10n.navSearch, cartCount, 2),
+      (Icons.notifications_outlined, Icons.notifications_rounded, l10n.navAlerts, notifCount, 4),
     ];
 
     final width = MediaQuery.sizeOf(context).width;
@@ -98,21 +91,39 @@ class _AppShellState extends ConsumerState<AppShell> {
     if (widthClassFor(width) == WidthClass.compact) {
       return Scaffold(
         body: shell,
-        bottomNavigationBar: NavigationBar(
-          // Ecrã externo do Fold / Split View: 5 rótulos não cabem.
-          labelBehavior: context.isNarrow
-              ? NavigationDestinationLabelBehavior.onlyShowSelected
-              : null,
-          selectedIndex: shell.currentIndex,
-          onDestinationSelected: _onDestinationSelected,
-          destinations: [
-            for (final (icon, selected, label, count) in destinations)
-              NavigationDestination(
-                icon: badged(icon, count),
-                selectedIcon: badged(selected, count),
-                label: label,
+        bottomNavigationBar: Padding(
+          padding: const EdgeInsets.fromLTRB(10, 0, 10, 9),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(25),
+            child: BackdropFilter(
+              filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
+              child: Container(
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: .78),
+                  borderRadius: BorderRadius.circular(25),
+                  border: Border.all(color: Colors.white.withValues(alpha: .95)),
+                  boxShadow: [BoxShadow(color: AppColors.tealStrong.withValues(alpha: .08), blurRadius: 22, offset: const Offset(0, 7))],
+                ),
+                child: NavigationBar(
+                  backgroundColor: Colors.transparent,
+                  // Ecrã externo do Fold / Split View: 5 rótulos não cabem.
+                  labelBehavior: context.isNarrow
+                      ? NavigationDestinationLabelBehavior.onlyShowSelected
+                      : null,
+                  selectedIndex: ([0, 1, 2, 4].indexOf(shell.currentIndex) < 0 ? 2 : [0, 1, 2, 4].indexOf(shell.currentIndex)),
+                  onDestinationSelected: _onDestinationSelected,
+                  destinations: [
+                    for (final (icon, selected, label, count, branch) in destinations)
+                      NavigationDestination(
+                        icon: badged(icon, count),
+                        selectedIcon: badged(selected, count),
+                        label: label,
+                      ),
+                  ],
+                ),
               ),
-          ],
+            ),
+          ),
         ),
       );
     }
@@ -135,7 +146,7 @@ class _AppShellState extends ConsumerState<AppShell> {
             minWidth: AppLayout.railWidth,
             minExtendedWidth: AppLayout.railExtendedWidth,
             labelType: NavigationRailLabelType.none,
-            selectedIndex: shell.currentIndex,
+            selectedIndex: ([0, 1, 2, 4].indexOf(shell.currentIndex) < 0 ? 2 : [0, 1, 2, 4].indexOf(shell.currentIndex)),
             onDestinationSelected: _onDestinationSelected,
             trailingAtBottom: true,
             trailing: Padding(
@@ -143,7 +154,7 @@ class _AppShellState extends ConsumerState<AppShell> {
               child: _ProfileButton(extended: extended),
             ),
             destinations: [
-              for (final (icon, selected, label, count) in destinations)
+              for (final (icon, selected, label, count, branch) in destinations)
                 NavigationRailDestination(
                   icon: Tooltip(
                       message: extended ? '' : label,

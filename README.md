@@ -84,15 +84,17 @@ flutter build apk --release   # release Android (continua em modo demo sem API_B
 flutter build ipa --release   # release iOS
 ```
 
-### 3.0 Launcher (`run_app.py`) — menu para quem não quer decorar comandos
+### 3.0 Inicialização automática — um comando
 
-Na raiz do projeto tem um `run_app.py` (só usa Python 3 padrão, sem instalar nada). Ele não substitui o Flutter — só chama os comandos certos por você.
+Na primeira execução, rode apenas:
 
 ```bash
-python3 run_app.py
+./run_app.sh
 ```
 
-Abre um menu numerado para: ver dispositivos/emuladores já abertos, abrir um emulador Android, ver o passo a passo para ligar um celular físico (Android por USB/Wi-Fi ou iPhone), rodar o app em modo demo ou com um backend (`API_BASE_URL`), e rodar `flutter doctor -v` para diagnosticar o ambiente.
+O script `run_app.sh` prepara as dependências Flutter, configura o runtime Web do llamadart e abre o HelpLocal no navegador. O modelo GGUF local só é baixado na primeira pesquisa que precisa de interpretação por IA.
+
+O script requer Flutter e Dart já instalados. Ele não instala Python, Ollama ou serviços de IA externos.
 
 ### 3.1 Modo demo — a app funciona sem backend nenhum
 
@@ -124,7 +126,7 @@ As duas configurações existem em `.vscode/launch.json`. Contratos partilhados 
 - [`docs/auth-contract.md`](docs/auth-contract.md) — autenticação
 - [`docs/consumer-contract.md`](docs/consumer-contract.md) — catálogo, mercados, comparação, carrinho, combustível, banners e notificações
 
-**Não há dados locais na app.** `test/fixtures/db.json` (gerado por `tool/generate_mock_db.py`) é a base fictícia de Caxias do Sul usada (a) pelos `Mock*Repository` injectados **só em `flutter test`** e (b) como seed do backend (`make sync-seed` no repo da API). Os widget tests nunca tocam na rede.
+**Não há dados locais na app.** `test/fixtures/db.json` (fixture local versionada) é a base fictícia de Caxias do Sul usada (a) pelos `Mock*Repository` injectados **só em `flutter test`** e (b) como seed do backend (`make sync-seed` no repo da API). Os widget tests nunca tocam na rede.
 
 Com a API ligada, a sessão fica em `flutter_secure_storage` (tokens) + `shared_preferences` (utilizador em cache); o `AuthInterceptor` renova o access token sozinho num `401` e faz logout se o refresh falhar. O carrinho vive no servidor com estado optimista local; históricos de pesquisas e de comparações ficam no telemóvel.
 
@@ -245,3 +247,66 @@ As fontes Sora e Manrope estão em `assets/google_fonts/` (licença OFL ao lado)
 - [Riverpod 3](https://riverpod.dev/)
 - [go_router](https://pub.dev/packages/go_router)
 - [flutter_map](https://docs.fleaflet.dev/)
+
+## Pesquisa ao vivo com IA local leve
+
+A pesquisa usa `llamadart`/`llama.cpp` dentro do próprio app, sem servidor Python e sem Ollama. O modelo SmolLM2-135M-Instruct Q4_K_M (arquivo GGUF de aproximadamente 105 MB) é baixado sob demanda e fica em cache. A inferência usa contexto de 512 tokens, uma thread e uma sequência; o runtime descarrega o modelo após 90 segundos sem uso.
+
+A pesquisa de produtos não depende da IA generativa nem do OpenStreetMap. A classificação entre produto e local é determinística para impedir que nomes de produtos sejam enviados ao serviço de mapas. A busca usa adaptadores isolados para os catálogos online Zaffari, Andreazza e Carrefour no perfil de Caxias do Sul. O Stok Center está cadastrado, mas não fornece resultados até validarmos uma fonte oficial pública de catálogo. Outras cidades dependem de validação de atendimento e fonte local. Lojas físicas são consultadas separadamente via OpenStreetMap/Overpass.
+
+No macOS, execute `./run_app.sh`. O script configura Flutter Web, baixa dependências Dart e prepara o runtime WebAssembly/WebGPU. O primeiro uso da IA requer internet para baixar o modelo; as consultas de produtos/lojas também precisam de internet. O suporte Web do runtime é experimental.
+
+O consumo de memória depende do navegador, sistema e runtime. O modelo é quantizado e o contexto foi limitado para reduzir o uso, mas o teto total de 1 GB precisa ser medido no Mac real; não é uma garantia.
+
+### Teste automatizado e instalação no emulador Google Play
+
+1. No Android Studio, crie e inicie um emulador cuja imagem indique **Google Play**.
+2. Execute `flutter analyze` e `flutter test` na raiz do projeto.
+3. Para gerar o APK de depuração, execute `flutter build apk --debug`; para instalar num emulador conectado, use `flutter install`.
+
+
+
+## Inicialização do HelpLocal
+
+Na raiz de `mobile-main`, execute `./run_app.sh`. O script usa Flutter/Dart, sem Python e sem servidor auxiliar. O modelo SmolLM2 GGUF é baixado sob demanda pelo próprio app.
+
+### Busca de produtos reais
+
+A pesquisa ao vivo consulta em paralelo os catálogos online configurados para Zaffari, Andreazza e Carrefour. Cada resultado conserva a origem, o preço e os links do varejista; falhas de uma rede não bloqueiam as demais. O Stok Center permanece sem resultados de produtos até a validação de um catálogo oficial. Não consulta marketplaces ou bases genéricas. A busca de locais físicos é separada e usa OpenStreetMap/Overpass.
+
+### Conta de demonstração
+
+- Email: `teste@helplocal.com.br`
+- Senha: `HelpLocal@123`
+
+No modo demo, novas contas ficam gravadas localmente no armazenamento do dispositivo/navegador (SharedPreferences). Essa base local é para demonstração; para produção, use a API de autenticação e um banco de dados remoto com senhas hasheadas.
+
+## Interface e atualização de preços — revisão visual
+
+A interface recebeu uma identidade azul e laranja, cartões arredondados, superfícies translúcidas com desfoque (liquid glass), navegação flutuante e uma tela de descoberta redesenhada para produtos e lojas próximas.
+
+### Fontes de preços e limites reais
+
+A busca de supermercado desta tela usa somente os catálogos online configurados de Zaffari, Andreazza e Carrefour. Não usa Mercado Livre nem Open Food Facts como substituto de preço de supermercado. O Stok Center permanece cadastrado sem resultados de produto até validação de catálogo oficial. Preços, estoque, entrega e disponibilidade podem depender do CEP e da loja selecionada.
+
+## Pesquisa online de produtos (HelpLocal)
+
+A IA local interpreta a consulta; os dados comerciais vêm diretamente dos catálogos oficiais configurados. Fontes sem preço de varejo não são usadas para simular preços.
+
+## Pesquisa de produtos em múltiplos supermercados (Web)
+
+A pesquisa de ofertas no navegador usa o proxy local para evitar bloqueio CORS. No macOS, execute `./run_app.sh` a partir desta pasta. O script exige Flutter e Node.js 18+, verifica a disponibilidade do proxy antes de abrir o app e encerra o proxy ao sair.
+
+Para testar o proxy sem acessar a internet:
+
+```bash
+node --test tool/zaffari_proxy.test.js
+
+Catálogos públicos configurados no proxy: Zaffari, Andreazza e Carrefour.
+O Stok Center possui aplicativo de ofertas/listas, mas não foi identificada uma API
+pública de busca geral de produtos e preços; por isso permanece indisponível no
+comparador até existir integração oficial verificável. Preços online podem variar
+por CEP, loja selecionada, estoque e modalidade de compra.
+```
+
+O proxy habilita Zaffari, Andreazza e Carrefour usando os domínios de suas lojas online; Stok Center continua desabilitado porque o aplicativo público encontrado oferece ofertas/listas, mas não foi identificada uma API pública de busca geral de catálogo. Os testes automatizados usam upstreams simulados para validar roteamento, allowlist de domínio, CORS e isolamento de falhas; eles não comprovam disponibilidade real dos endpoints externos. O catálogo Andreazza pode depender de CEP/região e os preços de todos os varejistas podem variar por loja, estoque e modalidade de compra.

@@ -205,6 +205,15 @@ class HomeScreen extends ConsumerWidget {
                           onTap: () => context.push(AppRoutes.fuel),
                         ),
                       ),
+                      const SizedBox(width: AppSpacing.md),
+                      Expanded(
+                        child: _ShortcutCard(
+                          label: 'Buscar com IA',
+                          icon: Icons.auto_awesome,
+                          tint: AppTints.grocery,
+                          onTap: () => context.push(AppRoutes.aiSearch),
+                        ),
+                      ),
                     ],
                   ),
                 ),

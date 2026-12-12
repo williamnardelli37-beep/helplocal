@@ -13,28 +13,28 @@ abstract final class AppColors {
   // ── Marca ────────────────────────────────────────────────────────────
   /// Só gráficos (logótipo, switch ON, foco, spinner). Nunca texto nem
   /// fundo de texto branco.
-  static const teal = Color(0xFF0B9CA1);
+  static const teal = Color(0xFF3478F6);
 
   /// Fundo de botões de marca com texto branco.
-  static const tealStrong = Color(0xFF0E7C8E);
+  static const tealStrong = Color(0xFF1558C9);
 
   /// Texto e ícones teal: links, texto sobre `tealSoft`, navegação activa.
-  static const tealDark = Color(0xFF0B6B7D);
+  static const tealDark = Color(0xFF174A9C);
 
   /// Fim dos gradientes teal.
-  static const tealDeep = Color(0xFF084F5D);
-  static const tealSoft = Color(0xFFDFF3F3);
+  static const tealDeep = Color(0xFF103A78);
+  static const tealSoft = Color(0xFFE5EEFF);
 
   /// Só gráficos (carrinho do logótipo, ilustrações). Nunca texto.
-  static const orange = Color(0xFFF0965B);
+  static const orange = Color(0xFFFF963D);
 
   /// Fundo laranja com texto branco.
-  static const orangeStrong = Color(0xFFB65A16);
+  static const orangeStrong = Color(0xFFE66B0A);
 
   /// Texto e ícones sobre `orangeSoft`.
-  static const orangeDark = Color(0xFFA34F0A);
-  static const orangeDeep = Color(0xFF7F3A0E);
-  static const orangeSoft = Color(0xFFFDEBDD);
+  static const orangeDark = Color(0xFFB84B00);
+  static const orangeDeep = Color(0xFF853500);
+  static const orangeSoft = Color(0xFFFFE9D8);
 
   // ── Tinta e neutros ──────────────────────────────────────────────────
   static const ink = Color(0xFF15191C); // CTAs, títulos, ícones activos
@@ -43,8 +43,8 @@ abstract final class AppColors {
 
   /// Só decorativo ou desactivado. Nunca texto informativo.
   static const greyLight = Color(0xFFA2A9AE);
-  static const outline = Color(0xFFE4E4E0); // bordas subtis
-  static const background = Color(0xFFF4F4F1); // fundo de ecrã (greige)
+  static const outline = Color(0xFFDCE5F3); // bordas subtis
+  static const background = Color(0xFFF3F7FF); // fundo de ecrã (greige)
   static const surface = Color(0xFFFFFFFF); // cartões e campos
 
   // ── Semânticas de preço (coração do produto) ─────────────────────────
@@ -66,7 +66,7 @@ abstract final class AppColors {
 /// Gradientes dos banners. O título é branco, grande e em negrito: cada
 /// cor aguenta pelo menos 3:1 com branco.
 abstract final class AppGradients {
-  static const promo = [Color(0xFFE0763A), Color(0xFFC75B1F)];
+  static const promo = [Color(0xFFFF963D), Color(0xFFE66B0A)];
   static const teal = [AppColors.tealStrong, AppColors.tealDeep];
   static const ink = [AppColors.ink, Color(0xFF3D464C)];
   static const rewards = [AppColors.orangeStrong, AppColors.orangeDeep];

@@ -32,7 +32,7 @@ abstract final class AppTheme {
       textTheme: AppTypography.textTheme,
       splashFactory: InkSparkle.splashFactory,
       appBarTheme: AppBarTheme(
-        backgroundColor: AppColors.background,
+        backgroundColor: AppColors.background.withValues(alpha: 0.88),
         foregroundColor: AppColors.ink,
         elevation: 0,
         scrolledUnderElevation: 0,
@@ -41,11 +41,12 @@ abstract final class AppTheme {
         systemOverlayStyle: SystemUiOverlayStyle.dark,
       ),
       cardTheme: CardThemeData(
-        color: AppColors.surface,
+        color: AppColors.surface.withValues(alpha: 0.84),
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadius.lg),
+          borderRadius: BorderRadius.circular(24),
+          side: BorderSide(color: AppColors.tealSoft.withValues(alpha: 0.9)),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
@@ -57,15 +58,15 @@ abstract final class AppTheme {
         ),
         hintStyle: AppTypography.body.copyWith(color: AppColors.grey),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppRadius.md),
+          borderRadius: BorderRadius.circular(20),
           borderSide: BorderSide.none,
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppRadius.md),
+          borderRadius: BorderRadius.circular(20),
           borderSide: const BorderSide(color: AppColors.outline),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppRadius.md),
+          borderRadius: BorderRadius.circular(20),
           borderSide: const BorderSide(color: AppColors.teal, width: 1.6),
         ),
         errorBorder: OutlineInputBorder(
@@ -75,13 +76,13 @@ abstract final class AppTheme {
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.ink,
+          backgroundColor: AppColors.tealStrong,
           foregroundColor: Colors.white,
           disabledBackgroundColor: AppColors.outline,
           disabledForegroundColor: AppColors.grey,
           minimumSize: const Size.fromHeight(56),
           elevation: 0,
-          shape: const StadiumBorder(),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
           textStyle: AppTypography.button,
         ),
       ),
@@ -120,7 +121,7 @@ abstract final class AppTheme {
         showCheckmark: false,
       ),
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: AppColors.surface,
+        backgroundColor: AppColors.surface.withValues(alpha: 0.94),
         indicatorColor: AppColors.tealSoft,
         height: 72,
         elevation: 0,
@@ -136,7 +137,7 @@ abstract final class AppTheme {
         ),
       ),
       navigationRailTheme: NavigationRailThemeData(
-        backgroundColor: AppColors.surface,
+        backgroundColor: AppColors.surface.withValues(alpha: 0.94),
         indicatorColor: AppColors.tealSoft,
         selectedIconTheme: const IconThemeData(color: AppColors.tealDark),
         unselectedIconTheme: const IconThemeData(color: AppColors.grey),

@@ -29,6 +29,7 @@ dependencies:
 
   # Rede / dados
   dio: ^5.10.0
+  llamadart: ^0.26.2
   shared_preferences: ^2.5.5
 
   # Localização / mapas
@@ -59,7 +60,7 @@ dev_dependencies:
 # Após colocar o logo em assets/logo/, correr:
 #   flutter pub run flutter_native_splash:create
 flutter_native_splash:
-  color: "#66b2b2"
+  color: "#1558C9"
   image: "assets/logo/sem_fundo.png"
   android: true
   ios: true
@@ -73,7 +74,7 @@ flutter_launcher_icons:
   ios: true
   remove_alpha_ios: true
   android: "launcher_icon"
-  adaptive_icon_background: "#0FA3A8"
+  adaptive_icon_background: "#1558C9"
   adaptive_icon_foreground: "assets/logo/app_icon_foreground.png"
 
 flutter:
@@ -88,3 +89,10 @@ flutter:
     # Base fictícia do modo demo (sem API_BASE_URL) — ver
     # lib/core/mock/demo_overrides.dart e README § Modo demo.
     - assets/mock/db.json
+
+# Baixa somente o runtime GGUF/llama.cpp. O modelo é baixado sob demanda
+# pelo app e não fica embutido no pacote de instalação.
+hooks:
+  user_defines:
+    llamadart:
+      llamadart_native_runtimes: [llama_cpp]

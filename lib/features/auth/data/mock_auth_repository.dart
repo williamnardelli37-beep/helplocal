@@ -17,6 +17,17 @@ class MockAuthRepository implements AuthRepository {
   final Ref _ref;
   static const _delay = Duration(milliseconds: 800);
   static const otpCode = '123456';
+  static const _accountsKey = 'helplocal.demo.accounts.v1';
+
+  Future<List<Map<String, dynamic>>> _savedAccounts() async {
+    final raw = (await SharedPreferences.getInstance()).getString(_accountsKey);
+    if (raw == null) return [];
+    try { return (jsonDecode(raw) as List).cast<Map<String, dynamic>>(); } catch (_) { return []; }
+  }
+
+  Future<void> _saveAccounts(List<Map<String, dynamic>> accounts) async {
+    await (await SharedPreferences.getInstance()).setString(_accountsKey, jsonEncode(accounts));
+  }
 
   MockDb get _db => _ref.read(mockDbProvider);
 
@@ -69,6 +80,15 @@ class MockAuthRepository implements AuthRepository {
     await Future<void>.delayed(_delay);
     final db = _db;
     final id = identifier.trim().toLowerCase();
+    final saved = await _savedAccounts();
+    for (final account in saved) {
+      final user = User.fromJson(Map<String, dynamic>.from(account['user'] as Map));
+      final match = id.contains('@') ? user.email.toLowerCase() == id : _local(user.phone) == _local(id);
+      if (match) {
+        if ((account['password'] as String?) != password) throw InvalidCredentialsException();
+        return AuthSession(tokens: _tokens(user.id), user: user);
+      }
+    }
     MockUser? found;
     for (final u in db.users) {
       final match = id.contains('@')
@@ -92,16 +112,18 @@ class MockAuthRepository implements AuthRepository {
   @override
   Future<AuthSession> register(RegisterData data) async {
     await Future<void>.delayed(_delay);
+    final accounts = await _savedAccounts();
+    if (accounts.any((a) => (a['user'] as Map)['email'].toString().toLowerCase() == data.email.toLowerCase())) {
+      throw const ApiException(statusCode: 422, message: 'Este email já está cadastrado.', code: 'email_taken');
+    }
     final user = User(
-      id: 999,
-      name: data.name,
-      email: data.email,
-      phone: data.phone,
-      cpf: data.cpf,
-      birthDate: data.birthDate,
-      gender: data.gender,
+      id: 10000 + DateTime.now().millisecondsSinceEpoch % 900000,
+      name: data.name, email: data.email, phone: data.phone, cpf: data.cpf,
+      birthDate: data.birthDate, gender: data.gender,
       address: Address(city: data.city, state: data.state),
     );
+    accounts.add({'user': user.toJson(), 'password': data.password});
+    await _saveAccounts(accounts);
     return AuthSession(tokens: _tokens(user.id), user: user);
   }
 
@@ -140,6 +162,11 @@ class MockAuthRepository implements AuthRepository {
     if (id == null) {
       throw const ApiException(
           statusCode: 401, message: 'Não autenticado', code: 'token_invalid');
+    }
+    // Contas criadas no modo local/demo ficam persistidas neste dispositivo.
+    for (final account in await _savedAccounts()) {
+      final savedUser = User.fromJson(Map<String, dynamic>.from(account['user'] as Map));
+      if (savedUser.id == id) return (await _override(id)) ?? savedUser;
     }
     // Edições de perfil desta "sessão" ganham à base fixa (simula o servidor).
     final edited = await _override(id);

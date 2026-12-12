@@ -18,11 +18,11 @@ class CompareEntry {
   /// Tolerante ao formato anterior (`bestMarket` texto, `bestTotal` num).
   factory CompareEntry.fromJson(Map<String, dynamic> json) => CompareEntry(
         when: DateTime.parse(json['when'] as String),
-        itemCount: json['itemCount'] as int,
+        itemCount: (json['itemCount'] as num?)?.toInt() ?? 0,
         bestMarketId: (json['bestMarketId'] as num?)?.toInt() ?? 0,
-        bestTradeName: (json['bestTradeName'] ?? json['bestMarket'] ?? '')
-            as String,
-        bestTotalCents: json['bestTotalCents'] as int? ??
+        bestTradeName:
+            (json['bestTradeName'] ?? json['bestMarket'] ?? '').toString(),
+        bestTotalCents: (json['bestTotalCents'] as num?)?.toInt() ??
             moneyToCents(json['bestTotal']),
       );
 
@@ -49,11 +49,20 @@ class CompareHistoryController extends AsyncNotifier<List<CompareEntry>> {
   Future<List<CompareEntry>> build() async {
     final prefs = await SharedPreferences.getInstance();
     final raw = prefs.getString(_key);
-    if (raw == null) return const [];
-    return [
-      for (final e in jsonDecode(raw) as List)
-        CompareEntry.fromJson(e as Map<String, dynamic>),
-    ];
+    if (raw == null || raw.isEmpty) return const [];
+    try {
+      final decoded = jsonDecode(raw);
+      if (decoded is! List) throw const FormatException('Histórico inválido');
+      return [
+        for (final entry in decoded)
+          if (entry is Map)
+            CompareEntry.fromJson(Map<String, dynamic>.from(entry)),
+      ];
+    } catch (_) {
+      // Um histórico antigo/corrompido não deve impedir a abertura do app.
+      await prefs.remove(_key);
+      return const [];
+    }
   }
 
   Future<void> add(CompareEntry entry) async {

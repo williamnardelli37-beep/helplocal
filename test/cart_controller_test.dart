@@ -145,7 +145,80 @@ void main() {
     expect(repo.server, {12: 2});
   });
 
-  test('escrita falhada repõe o snapshot e sinaliza o erro', () async {
+  test('seleção em cache com IDs inválidos não descarta os produtos', () async {
+    SharedPreferences.setMockInitialValues({
+      CartController.itemsKey(1): _itemsJson(12, 2),
+      CartController.selectedKey(1): ['12', 'id-invalido', ''],
+    });
+    final repo = _FakeCartRepository(server: {12: 2});
+    final c = _container(repo);
+    final state = await _ready(c);
+
+    expect(state.item(12)?.quantity, 2);
+    expect(state.selected, {12});
+  });
+
+  test('produto de catálogo externo fica na lista local e pode ser removido', () async {
+    final repo = _FakeCartRepository();
+    final c = _container(repo);
+    await _ready(c);
+
+    final id = externalCartProductId('Zaffari|produto-123');
+    expect(id, lessThan(0));
+    expect(id, externalCartProductId('Zaffari|produto-123'));
+    final product = Product(id: id, name: 'Produto externo');
+    final notifier = c.read(cartControllerProvider.notifier);
+
+    await notifier.add(product, 1, localOnly: true);
+    expect(c.read(cartControllerProvider).value!.item(id)?.localOnly, isTrue);
+    expect(repo.calls, ['get']); // ID externo nunca é enviado à API.
+
+    await notifier.remove(id);
+    expect(c.read(cartControllerProvider).value!.item(id), isNull);
+    expect(repo.calls, ['get']);
+    final prefs = await SharedPreferences.getInstance();
+    final saved = prefs.getString(CartController.itemsKey(1)) ?? '[]';
+    expect(saved, isNot(contains('Produto externo')));
+  });
+
+  test('falha de sincronização não perde o produto recém-adicionado à lista', () async {
+    final repo = _FakeCartRepository()..failWrites = true;
+    final c = _container(repo);
+    await _ready(c);
+
+    await c.read(cartControllerProvider.notifier).add(
+          _FakeCartRepository.product(42),
+          1,
+        );
+
+    final item = c.read(cartControllerProvider).value!.item(42);
+    expect(item, isNotNull);
+    expect(item!.localOnly, isTrue);
+    expect(c.read(cartControllerProvider).value!.selected, isNot(contains(42)));
+    expect(c.read(cartSyncErrorProvider), 1);
+  });
+
+  test('reconciliação preserva produtos locais e produtos externos podem ser apagados', () async {
+    final externalId = externalCartProductId('Andreazza|item-7');
+    SharedPreferences.setMockInitialValues({
+      CartController.itemsKey(1): '[{"product":{"id":$externalId,"name":"Arroz"},"quantity":2,"local_only":true}]',
+    });
+    final repo = _FakeCartRepository(server: {15: 1});
+    final c = _container(repo);
+    await _ready(c);
+
+    var state = c.read(cartControllerProvider).value!;
+    expect(state.item(externalId)?.quantity, 2);
+    expect(state.item(15)?.quantity, 1);
+    expect(state.selectedItems.map((e) => e.productId), [15]);
+
+    await c.read(cartControllerProvider.notifier).remove(externalId);
+    state = c.read(cartControllerProvider).value!;
+    expect(state.item(externalId), isNull);
+    expect(repo.server, {15: 1});
+  });
+
+  test('falha de rede não faz um item apagado reaparecer', () async {
     final repo = _FakeCartRepository(server: {12: 1});
     final c = _container(repo);
     await _ready(c);
@@ -154,8 +227,15 @@ void main() {
     repo.failWrites = true;
     await c.read(cartControllerProvider.notifier).remove(12);
 
-    expect(c.read(cartControllerProvider).value!.item(12)?.quantity, 1);
+    expect(c.read(cartControllerProvider).value!.item(12), isNull);
     expect(c.read(cartSyncErrorProvider), 1);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getStringList(CartController.deletedKey(1)), contains('12'));
+
+    // Mesmo que a API ainda devolva o item, a lista local respeita a exclusão.
+    final reopened = _container(repo);
+    await _ready(reopened);
+    expect(reopened.read(cartControllerProvider).value!.item(12), isNull);
   });
 
   test('carrinho local não vazio com servidor vazio migra com PUT /cart',
@@ -231,6 +311,23 @@ void main() {
     expect(state.item(12), isNull);
     expect(state.item(15)?.quantity, 1);
     expect(repo.calls, ['get']);
+  });
+
+  test('selecionar tudo e limpar a lista atualiza cache e servidor', () async {
+    final repo = _FakeCartRepository(server: {12: 1, 15: 2});
+    final c = _container(repo);
+    await _ready(c);
+
+    final notifier = c.read(cartControllerProvider.notifier);
+    await notifier.selectAll(true);
+    expect(c.read(cartControllerProvider).value!.allSelected, isTrue);
+    expect(c.read(cartControllerProvider).value!.selectedItems, hasLength(2));
+
+    await notifier.clear();
+    expect(c.read(cartControllerProvider).value!.items, isEmpty);
+    expect(c.read(cartControllerProvider).value!.selected, isEmpty);
+    expect(repo.server, isEmpty);
+    expect(repo.calls, contains('clear'));
   });
 
   test('stepper envia ao servidor com debounce', () async {

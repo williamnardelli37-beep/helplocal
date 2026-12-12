@@ -27,7 +27,7 @@ class OpeningHours {
   });
 
   factory OpeningHours.fromJson(Map<String, dynamic> json) => OpeningHours(
-        day: (json['day'] as num).toInt(),
+        day: (json['day'] as num?)?.toInt() ?? 0,
         opensAt: json['opens_at'] as String,
         closesAt: json['closes_at'] as String,
       );
@@ -64,7 +64,7 @@ class Market {
     final loc = json['location'] as Map<String, dynamic>? ?? const {};
     final eval = json['my_evaluation'];
     return Market(
-      id: (json['id'] as num).toInt(),
+      id: (json['id'] as num?)?.toInt() ?? 0,
       name: json['name'] as String,
       tradeName: json['trade_name'] as String? ?? json['name'] as String,
       type: MarketType.fromApi(json['type'] as String?),
@@ -254,7 +254,7 @@ class EvaluationResult {
   factory EvaluationResult.fromJson(Map<String, dynamic> json) {
     final market = json['market'] as Map<String, dynamic>? ?? const {};
     return EvaluationResult(
-      rating: (json['rating'] as num).toInt(),
+      rating: (json['rating'] as num?)?.toInt() ?? 0,
       marketRating: (market['rating'] as num?)?.toDouble() ?? 0,
       marketRatingCount: (market['rating_count'] as num?)?.toInt() ?? 0,
     );

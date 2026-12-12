@@ -24,9 +24,25 @@ class MockCartRepository implements CartRepository {
 
   Future<Map<int, int>> _read() async {
     final raw = (await SharedPreferences.getInstance()).getString(key);
-    if (raw == null) return {};
-    return (jsonDecode(raw) as Map<String, dynamic>)
-        .map((k, v) => MapEntry(int.parse(k), v as int));
+    if (raw == null || raw.isEmpty) return {};
+    try {
+      final decoded = jsonDecode(raw);
+      if (decoded is! Map) return {};
+      final result = <int, int>{};
+      for (final entry in decoded.entries) {
+        final id = int.tryParse(entry.key.toString());
+        final quantity = entry.value is num
+            ? (entry.value as num).toInt()
+            : int.tryParse('${entry.value}');
+        if (id != null && id > 0 && quantity != null && quantity > 0) {
+          result[id] = quantity;
+        }
+      }
+      return result;
+    } catch (_) {
+      // Cache inválida não pode bloquear o carrinho; começa vazio.
+      return {};
+    }
   }
 
   Future<Cart> _write(Map<int, int> items) async {

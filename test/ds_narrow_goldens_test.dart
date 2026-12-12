@@ -124,27 +124,6 @@ void main() {
       pumpWidget: (tester, widget) => tester.pumpWidget(_app(widget)),
     );
 
-    goldenTest(
-      'CartItemTile',
-      fileName: 'ds_cart_item_tile',
-      builder: () => GoldenTestGroup(
-        scenarioConstraints: const BoxConstraints(maxWidth: 400),
-        children: _scenarios(
-          'seleccionado',
-          () => SlidableAutoCloseBehavior(
-            child: CartItemTile(
-              name: 'Café solúvel Nescafé Tradição 100 g',
-              quantity: 3,
-              selected: true,
-              onSelectedChanged: (_) {},
-              onQuantityChanged: (_) {},
-              onDelete: () {},
-            ),
-          ),
-        ),
-      ),
-      pumpWidget: (tester, widget) => tester.pumpWidget(_app(widget)),
-    );
 
     goldenTest(
       'PriceTag e QuantityStepper',

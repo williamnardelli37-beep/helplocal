@@ -19,6 +19,8 @@ import '../application/compare_history_controller.dart';
 import '../application/compare_origin.dart';
 import '../application/comparison_provider.dart';
 import '../domain/comparison.dart';
+import '../../shopping/application/shopping_advisor.dart';
+import '../../shopping/presentation/shopping_ai_panel.dart';
 
 /// Resultado da comparação (`POST /compare`): mercados ordenados pelo
 /// servidor; "você economiza" calculado localmente em centavos.
@@ -91,6 +93,7 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
                 );
                 final savings = data.savingsCents;
                 final ranks = data.ranks;
+                final advice = ShoppingAdvisor.analyze(data, origin);
 
                 return ListView(
                   padding: contentPadding(
@@ -103,6 +106,21 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
                       l10n.compareSummary(data.itemsCount, data.totals.length),
                       style: AppTypography.headline.copyWith(fontSize: 20),
                     ),
+                    const SizedBox(height: AppSpacing.lg),
+                    if (advice.hasRecommendation) ...[
+                      ShoppingAiPanel(
+                        recommended: true,
+                        title: 'A IA encontrou o melhor mercado',
+                        message: '${advice.market!.market.tradeName} tem o menor total entre os mercados que oferecem todos os ${data.itemsCount} produtos: ${formatCents(advice.market!.totalCents)}.${advice.distanceKm == null ? '' : ' Fica a aproximadamente ${advice.distanceKm!.toStringAsFixed(1)} km de você.'}${advice.incompleteMarkets > 0 ? ' ${advice.incompleteMarkets} mercado(s) com itens faltando foram desconsiderados para não comparar cestas diferentes.' : ''}',
+                        actionLabel: 'Abrir mercado no HelpLocal',
+                        onAction: () => context.openMarket(advice.market!.market.id),
+                      ),
+                    ] else ...[
+                      const ShoppingAiPanel(
+                        title: 'A IA precisa de uma cesta completa',
+                        message: 'Nenhum mercado tem todos os produtos selecionados. Confira os itens faltantes ou ajuste sua cesta antes de escolher onde comprar.',
+                      ),
+                    ],
                     if (savings > 0) ...[
                       const SizedBox(height: AppSpacing.md),
                       Container(

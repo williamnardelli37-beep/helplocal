@@ -1,3 +1,4 @@
+import '../../features/ai_search/ai_search_screen.dart';
 import '../../features/auth/application/auth_controller.dart';
 import '../../features/auth/presentation/forgot_password_screen.dart';
 import '../../features/auth/presentation/login_screen.dart';
@@ -18,7 +19,6 @@ import '../../features/notifications/presentation/notifications_screen.dart';
 import '../../features/profile/presentation/change_password_screen.dart';
 import '../../features/profile/presentation/my_data_screen.dart';
 import '../../features/profile/presentation/profile_screen.dart';
-import '../../features/search/presentation/search_screen.dart';
 import '../../features/shell/app_shell.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../layout/master_detail.dart';
@@ -43,6 +43,7 @@ abstract final class AppRoutes {
   static const compare = '/compras/comparar';
   static const notifications = '/notificacoes';
   static const fuel = '/combustivel';
+  static const aiSearch = '/ia';
   static const designSystem = '/ds';
   static const profile = '/perfil';
   static const myData = '/perfil/dados';
@@ -206,7 +207,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(routes: [
             GoRoute(
               path: AppRoutes.search,
-              builder: (context, state) => const SearchScreen(),
+              builder: (context, state) => const AiSearchScreen(),
             ),
           ]),
           StatefulShellBranch(routes: [
@@ -275,6 +276,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.fuel,
         builder: (context, state) => const FuelScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.aiSearch,
+        builder: (context, state) => const AiSearchScreen(),
       ),
       GoRoute(
         path: '/mercado/:id',

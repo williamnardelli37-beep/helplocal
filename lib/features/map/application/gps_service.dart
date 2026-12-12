@@ -65,7 +65,8 @@ class GeolocatorGpsService implements GpsService {
     return switch (permission) {
       LocationPermission.denied => GpsAccess.denied,
       LocationPermission.deniedForever => GpsAccess.deniedForever,
-      _ => GpsAccess.granted,
+      LocationPermission.whileInUse || LocationPermission.always => GpsAccess.granted,
+      LocationPermission.unableToDetermine => GpsAccess.denied,
     };
   }
 

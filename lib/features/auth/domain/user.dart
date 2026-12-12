@@ -119,7 +119,7 @@ class User {
   });
 
   factory User.fromJson(Map<String, dynamic> json) => User(
-        id: (json['id'] as num).toInt(),
+        id: (json['id'] as num?)?.toInt() ?? 0,
         name: json['name'] as String,
         email: json['email'] as String,
         emailVerifiedAt: json['email_verified_at'] == null

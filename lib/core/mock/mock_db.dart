@@ -145,8 +145,8 @@ class MockAddress {
         state: json['state'] as String,
         cep: json['cep'] as String,
         location: LatLng(
-          (json['lat'] as num).toDouble(),
-          (json['lng'] as num).toDouble(),
+          (json['lat'] as num?)?.toDouble() ?? 0,
+          (json['lng'] as num?)?.toDouble() ?? 0,
         ),
       );
 
@@ -191,23 +191,23 @@ class MockMarket {
       address: json['address'] as String,
       phone: json['phone'] as String,
       location: LatLng(
-        (loc['lat'] as num).toDouble(),
-        (loc['lng'] as num).toDouble(),
+        (loc['lat'] as num?)?.toDouble() ?? 0,
+        (loc['lng'] as num?)?.toDouble() ?? 0,
       ),
       weekdayHours: hours['weekdays'] as String,
       sundayHours: hours['sunday'] as String,
-      rating: (json['rating'] as num).toDouble(),
-      ratingCount: json['ratingCount'] as int,
-      pricesUpdatedMinutesAgo: json['pricesUpdatedMinutesAgo'] as int,
+      rating: (json['rating'] as num?)?.toDouble() ?? 0,
+      ratingCount: (json['ratingCount'] as num?)?.toInt() ?? 0,
+      pricesUpdatedMinutesAgo: (json['pricesUpdatedMinutesAgo'] as num?)?.toInt() ?? 0,
       productPrices: {
         for (final e in
             ((json['productPrices'] as Map<String, dynamic>?) ?? {}).entries)
-          e.key: (e.value as num).toDouble(),
+          e.key: (e.value as num?)?.toDouble() ?? 0,
       },
       fuelPrices: {
         for (final e in
             ((json['fuelPrices'] as Map<String, dynamic>?) ?? {}).entries)
-          e.key: (e.value as num).toDouble(),
+          e.key: (e.value as num?)?.toDouble() ?? 0,
       },
     );
   }
@@ -311,7 +311,7 @@ class MockNotification {
         id: json['id'] as String,
         type: json['type'] as String,
         title: json['title'] as String,
-        minutesAgo: json['minutesAgo'] as int,
+        minutesAgo: (json['minutesAgo'] as num?)?.toInt() ?? 0,
       );
 
   final String id;
