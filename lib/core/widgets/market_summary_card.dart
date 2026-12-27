@@ -90,7 +90,9 @@ class MarketSummaryCard extends StatelessWidget {
                     runSpacing: AppSpacing.sm,
                     children: [
                       if (rating != null)
-                        Row(
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             RatingStars(rating: rating!),
@@ -103,6 +105,7 @@ class MarketSummaryCard extends StatelessWidget {
                                   .copyWith(color: AppColors.inkSoft),
                             ),
                           ],
+                          ),
                         ),
                       if (pricesFreshnessText != null)
                         Container(
