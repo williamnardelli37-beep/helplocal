@@ -47,9 +47,12 @@ class SocialLoginRow extends ConsumerWidget {
         const SizedBox(height: AppSpacing.xl),
         const Row(children: [
           Expanded(child: Divider()),
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 12),
-            child: Text('ou entre com e-mail'),
+          Flexible(
+            flex: 4,
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 12),
+              child: Text('ou entre com e-mail', textAlign: TextAlign.center),
+            ),
           ),
           Expanded(child: Divider()),
         ]),

@@ -141,8 +141,11 @@ class _AppShellState extends ConsumerState<AppShell> {
                       Text('HelpLocal',
                           style: AppTypography.title.copyWith(color: Colors.white)),
                     Expanded(
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
+                      // Encolhe os itens quando não cabem, em vez de cortar.
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Row(
+                        mainAxisSize: MainAxisSize.min,
                         children: [
                           for (var i = 0; i < destinations.length; i++)
                             _TopItem(
@@ -157,6 +160,7 @@ class _AppShellState extends ConsumerState<AppShell> {
                               onTap: () => _onDestinationSelected(i),
                             ),
                         ],
+                        ),
                       ),
                     ),
                     const _ProfileButton(extended: false),
