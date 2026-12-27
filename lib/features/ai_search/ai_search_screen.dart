@@ -272,7 +272,7 @@ class _AiSearchScreenState extends ConsumerState<AiSearchScreen> {
       });
       if (places?.places.isNotEmpty == true) {
         _map.fitCamera(CameraFit.coordinates(
-          coordinates: [origin, ...places!.places.take(15).map((p) => p.point)],
+          coordinates: [?origin, ...places!.places.take(15).map((p) => p.point)],
           padding: const EdgeInsets.all(44),
           maxZoom: 16,
         ));
