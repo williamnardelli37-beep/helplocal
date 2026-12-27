@@ -205,7 +205,7 @@ class _FuelScreenState extends ConsumerState<FuelScreen> {
             ]);
   }
 
-  Widget _nearbyContent(origin, nearbyOrigin) {
+  Widget _nearbyContent(LatLng? origin, LatLng? nearbyOrigin) {
     if (origin == null || nearbyOrigin == null) {
       return const Center(child: Padding(
         padding: EdgeInsets.all(24),

@@ -136,8 +136,10 @@ class _AiSearchScreenState extends ConsumerState<AiSearchScreen> {
       if (wantsPlaces && origin == null) {
         throw Exception('Para localizar mercados próximos, permita o acesso à localização e deixe o GPS do aparelho ligado.');
       }
-      if (mounted) setState(() => _aiStatus =
-          'Busca ao vivo • produtos e mercados próximos');
+      if (mounted) {
+        setState(
+            () => _aiStatus = 'Busca ao vivo • produtos e mercados próximos');
+      }
       AiSearchResult? places;
       List<Market> nearbyMarkets = const [];
       List<AiProduct> products = const [];

@@ -30,7 +30,7 @@ abstract final class GoogleAuth {
       // App Check: ligado quando houver a chave (ver SEGURANCA.md).
       if (appCheckKey.isNotEmpty) {
         await FirebaseAppCheck.instance.activate(
-          webProvider: ReCaptchaEnterpriseProvider(appCheckKey),
+          providerWeb: ReCaptchaEnterpriseProvider(appCheckKey),
         );
       }
       ready = true;
