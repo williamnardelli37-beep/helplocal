@@ -14,6 +14,7 @@ import '../../../core/widgets/app_text_field.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../application/auth_controller.dart';
 import '../data/auth_repository.dart';
+import '../data/google_auth.dart';
 import 'widgets/auth_scaffold.dart';
 import 'widgets/social_login_row.dart';
 
@@ -67,6 +68,25 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         );
   }
 
+  Future<void> _forgot() async {
+    if (!GoogleAuth.ready) {
+      context.push(AppRoutes.forgotPassword);
+      return;
+    }
+    final email = _identifier.text.trim();
+    final messenger = ScaffoldMessenger.of(context);
+    var message = 'Digite seu e-mail no campo acima e toque de novo.';
+    if (email.contains('@')) {
+      try {
+        await GoogleAuth.resetPassword(email);
+        message = 'Se houver conta, enviamos o link para $email.';
+      } catch (_) {
+        message = 'Não foi possível enviar o e-mail agora.';
+      }
+    }
+    messenger.showSnackBar(SnackBar(content: Text(message)));
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -89,6 +109,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       title: l10n.loginTitle,
       subtitle: l10n.loginSubtitle,
       children: [
+        const SocialLoginRow(),
+        const SizedBox(height: AppSpacing.xl),
         Form(
           key: _formKey,
           child: Column(
@@ -141,7 +163,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           children: [
             Flexible(
               child: TextButton(
-                onPressed: () => context.push(AppRoutes.forgotPassword),
+                onPressed: _forgot,
                 child: Text(l10n.forgotPassword,
                     overflow: TextOverflow.ellipsis),
               ),
@@ -155,8 +177,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             ),
           ],
         ),
-        const SizedBox(height: AppSpacing.xl),
-        const SocialLoginRow(),
       ],
     );
   }

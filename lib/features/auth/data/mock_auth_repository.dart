@@ -8,6 +8,7 @@ import '../../../core/network/api_exception.dart';
 import '../../../core/network/token_storage.dart';
 import '../../../core/utils/format.dart';
 import 'auth_repository.dart';
+import 'google_auth.dart';
 
 /// Mock com latência simulada, validado contra `assets/mock/db.json`.
 /// Login por email ou telefone; OTP aceita `123456`.
@@ -224,7 +225,9 @@ class MockAuthRepository implements AuthRepository {
   }
 
   @override
-  Future<void> resendVerificationEmail() => Future<void>.delayed(_delay);
+  Future<void> resendVerificationEmail() => GoogleAuth.currentUser != null
+      ? GoogleAuth.resendVerification()
+      : Future<void>.delayed(_delay);
 
   @override
   Future<PasswordChallenge> forgotPassword({required String identifier}) async {

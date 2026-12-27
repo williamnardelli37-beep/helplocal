@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'app_colors.dart';
 import 'app_spacing.dart';
 import 'app_typography.dart';
+import 'liquid_glass.dart';
 
 /// Tema Material 3 da HelpLocal v2.
 abstract final class AppTheme {
@@ -27,12 +28,32 @@ abstract final class AppTheme {
 
     return ThemeData(
       useMaterial3: true,
+      fontFamily: 'Urbanist',
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          shape: const StadiumBorder(),
+          minimumSize: const Size(64, 44),
+          textStyle: AppTypography.button,
+        ),
+      ),
       colorScheme: scheme,
-      scaffoldBackgroundColor: AppColors.background,
+      scaffoldBackgroundColor: Colors.transparent,
+      pageTransitionsTheme: PageTransitionsTheme(builders: {
+        for (final p in TargetPlatform.values) p: const GlassPageTransitions(),
+      }),
+      dialogTheme: DialogThemeData(
+        backgroundColor: Colors.white.withValues(alpha: .92),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: Colors.white.withValues(alpha: .92),
+        shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
+      ),
       textTheme: AppTypography.textTheme,
       splashFactory: InkSparkle.splashFactory,
       appBarTheme: AppBarTheme(
-        backgroundColor: AppColors.background.withValues(alpha: 0.88),
+        backgroundColor: Colors.white.withValues(alpha: .45),
         foregroundColor: AppColors.ink,
         elevation: 0,
         scrolledUnderElevation: 0,
@@ -41,32 +62,32 @@ abstract final class AppTheme {
         systemOverlayStyle: SystemUiOverlayStyle.dark,
       ),
       cardTheme: CardThemeData(
-        color: AppColors.surface.withValues(alpha: 0.84),
+        color: Colors.white.withValues(alpha: .6),
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(24),
-          side: BorderSide(color: AppColors.tealSoft.withValues(alpha: 0.9)),
+          side: BorderSide(color: Colors.white),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: AppColors.surface,
+        fillColor: Colors.white.withValues(alpha: .65),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: AppSpacing.lg,
           vertical: AppSpacing.lg,
         ),
         hintStyle: AppTypography.body.copyWith(color: AppColors.grey),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(14),
           borderSide: BorderSide.none,
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(14),
           borderSide: const BorderSide(color: AppColors.outline),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(14),
           borderSide: const BorderSide(color: AppColors.teal, width: 1.6),
         ),
         errorBorder: OutlineInputBorder(
@@ -82,7 +103,7 @@ abstract final class AppTheme {
           disabledForegroundColor: AppColors.grey,
           minimumSize: const Size.fromHeight(56),
           elevation: 0,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
           textStyle: AppTypography.button,
         ),
       ),
@@ -105,7 +126,7 @@ abstract final class AppTheme {
         // Selecção marcada pela borda + fundo suave — o texto fica
         // sempre em tinta, legível em qualquer estado (os resolvers de
         // texto por estado dos chips M3 não são fiáveis).
-        backgroundColor: AppColors.surface,
+        backgroundColor: Colors.white.withValues(alpha: .6),
         selectedColor: AppColors.tealSoft,
         labelStyle: AppTypography.bodyStrong.copyWith(fontSize: 14),
         side: WidgetStateBorderSide.resolveWith(
@@ -121,29 +142,30 @@ abstract final class AppTheme {
         showCheckmark: false,
       ),
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: AppColors.surface.withValues(alpha: 0.94),
-        indicatorColor: AppColors.tealSoft,
+        backgroundColor: AppColors.ink,
+        indicatorColor: AppColors.tealStrong,
         height: 72,
         elevation: 0,
         labelTextStyle: WidgetStatePropertyAll(
-          AppTypography.label.copyWith(fontSize: 11),
+          AppTypography.label.copyWith(fontSize: 11, color: Colors.white),
         ),
         iconTheme: WidgetStateProperty.resolveWith(
           (states) => IconThemeData(
             color: states.contains(WidgetState.selected)
-                ? AppColors.tealDark
-                : AppColors.grey,
+                ? Colors.white
+                : Colors.white70,
           ),
         ),
       ),
       navigationRailTheme: NavigationRailThemeData(
-        backgroundColor: AppColors.surface.withValues(alpha: 0.94),
-        indicatorColor: AppColors.tealSoft,
-        selectedIconTheme: const IconThemeData(color: AppColors.tealDark),
-        unselectedIconTheme: const IconThemeData(color: AppColors.grey),
+        backgroundColor: AppColors.ink,
+        indicatorColor: Colors.white.withValues(alpha: .16),
+        selectedIconTheme: const IconThemeData(color: Colors.white),
+        unselectedIconTheme: const IconThemeData(color: Colors.white70),
         selectedLabelTextStyle:
-            AppTypography.bodyStrong.copyWith(color: AppColors.ink),
-        unselectedLabelTextStyle: AppTypography.body,
+            AppTypography.bodyStrong.copyWith(color: Colors.white),
+        unselectedLabelTextStyle:
+            AppTypography.body.copyWith(color: Colors.white70),
       ),
       switchTheme: SwitchThemeData(
         thumbColor: const WidgetStatePropertyAll(Colors.white),

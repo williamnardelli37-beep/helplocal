@@ -13,17 +13,17 @@ abstract final class AppColors {
   // ── Marca ────────────────────────────────────────────────────────────
   /// Só gráficos (logótipo, switch ON, foco, spinner). Nunca texto nem
   /// fundo de texto branco.
-  static const teal = Color(0xFF3478F6);
+  static const teal = Color(0xFFC1121F);
 
   /// Fundo de botões de marca com texto branco.
-  static const tealStrong = Color(0xFF1558C9);
+  static const tealStrong = Color(0xFFC1121F);
 
   /// Texto e ícones teal: links, texto sobre `tealSoft`, navegação activa.
-  static const tealDark = Color(0xFF174A9C);
+  static const tealDark = Color(0xFF003049);
 
   /// Fim dos gradientes teal.
-  static const tealDeep = Color(0xFF103A78);
-  static const tealSoft = Color(0xFFE5EEFF);
+  static const tealDeep = Color(0xFF780000);
+  static const tealSoft = Color(0xFFD9E8F1);
 
   /// Só gráficos (carrinho do logótipo, ilustrações). Nunca texto.
   static const orange = Color(0xFFFF963D);
@@ -37,21 +37,21 @@ abstract final class AppColors {
   static const orangeSoft = Color(0xFFFFE9D8);
 
   // ── Tinta e neutros ──────────────────────────────────────────────────
-  static const ink = Color(0xFF15191C); // CTAs, títulos, ícones activos
-  static const inkSoft = Color(0xFF454E54); // texto secundário
-  static const grey = Color(0xFF646C73); // captions, placeholders, ícones
+  static const ink = Color(0xFF003049); // CTAs, títulos, ícones activos
+  static const inkSoft = Color(0xFF24506B); // texto secundário
+  static const grey = Color(0xFF4F6B7D); // captions, placeholders, ícones
 
   /// Só decorativo ou desactivado. Nunca texto informativo.
-  static const greyLight = Color(0xFFA2A9AE);
-  static const outline = Color(0xFFDCE5F3); // bordas subtis
-  static const background = Color(0xFFF3F7FF); // fundo de ecrã (greige)
-  static const surface = Color(0xFFFFFFFF); // cartões e campos
+  static const greyLight = Color(0xFF9DB0BD);
+  static const outline = Color(0xFFE4D5B4); // bordas subtis
+  static const background = Color(0xFFFDF0D5); // fundo de ecrã (greige)
+  static const surface = Color(0xFFFFFBF2); // cartões e campos
 
   // ── Semânticas de preço (coração do produto) ─────────────────────────
-  static const priceBest = Color(0xFF0E7A43); // mais barato
-  static const priceBestSoft = Color(0xFFE3F4EA);
-  static const priceHigh = Color(0xFFC42B2F); // mais caro
-  static const priceHighSoft = Color(0xFFFCE9E9);
+  static const priceBest = Color(0xFF1C684F); // mais barato
+  static const priceBestSoft = Color(0xFFD5EEE4);
+  static const priceHigh = Color(0xFF9E1B1B); // mais caro
+  static const priceHighSoft = Color(0xFFF8E1DA);
 
   // ── Estados ──────────────────────────────────────────────────────────
   static const success = priceBest;

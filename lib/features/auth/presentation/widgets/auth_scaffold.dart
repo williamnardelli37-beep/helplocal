@@ -7,6 +7,7 @@ import '../../../../core/router/app_router.dart';
 import '../../../../core/theme/app_layout.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/theme/glass_surface.dart';
 import '../../../../core/widgets/brand_logo.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 
@@ -65,7 +66,9 @@ class AuthScaffold extends ConsumerWidget {
                 child: ConstrainedBox(
                   constraints:
                       const BoxConstraints(maxWidth: AppLayout.maxAuthWidth),
-                  child: Column(
+                  child: GlassSurface(
+                    padding: const EdgeInsets.all(AppSpacing.xxl),
+                    child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
@@ -87,6 +90,7 @@ class AuthScaffold extends ConsumerWidget {
                       const SizedBox(height: AppSpacing.xxl),
                       ...children,
                     ],
+                  ),
                   ),
                 ),
               ),

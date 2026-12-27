@@ -1,3 +1,4 @@
+import '../../features/shopping/presentation/list_compare.dart';
 import '../../features/ai_search/ai_search_screen.dart';
 import '../../features/auth/application/auth_controller.dart';
 import '../../features/auth/presentation/forgot_password_screen.dart';
@@ -6,6 +7,9 @@ import '../../features/auth/presentation/otp_screen.dart';
 
 import '../../features/auth/presentation/register_screen.dart';
 import '../../features/auth/presentation/reset_password_screen.dart';
+import '../../features/auth/presentation/simple_register_screen.dart';
+import '../../features/auth/data/google_auth.dart';
+import '../config/app_config.dart';
 import '../../features/auth/presentation/splash_screen.dart';
 import '../../features/cart/presentation/cart_screen.dart';
 import '../../features/compare/presentation/compare_screen.dart';
@@ -142,7 +146,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: AppRoutes.register,
-        builder: (context, state) => const RegisterScreen(),
+        builder: (context, state) =>
+            GoogleAuth.ready && AppConfig.fromEnvironment.apiBaseUrl.isEmpty
+                ? const SimpleRegisterScreen()
+                : const RegisterScreen(),
       ),
       GoRoute(
         path: AppRoutes.forgotPassword,
@@ -215,15 +222,11 @@ final routerProvider = Provider<GoRouter>((ref) {
             // largos (a comparação acompanha a selecção do carrinho).
             ShellRoute(
               builder: (context, state, child) => MasterDetail(
+                reverse: true,
                 master: CartScreen(key: cartKey),
                 detail: child,
                 detailOpen: state.uri.path != AppRoutes.cart,
-                placeholder: Builder(
-                  builder: (context) => DetailPlaceholder(
-                    icon: Icons.compare_arrows_rounded,
-                    message: AppLocalizations.of(context).detailPickCompare,
-                  ),
-                ),
+                placeholder: const ListCompareView(),
               ),
               routes: [
                 GoRoute(

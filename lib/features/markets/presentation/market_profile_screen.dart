@@ -1,3 +1,4 @@
+import 'catalog_products.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -113,7 +114,7 @@ class _MarketProfileScreenState extends ConsumerState<MarketProfileScreen> {
       // inteira (o do separador começa depois da rail).
 
       useRootNavigator: true,
-      backgroundColor: AppColors.background,
+      backgroundColor: Colors.transparent,
       shape: const RoundedRectangleBorder(
         borderRadius:
             BorderRadius.vertical(top: Radius.circular(AppRadius.xl)),
@@ -307,6 +308,9 @@ class _MarketProfileScreenState extends ConsumerState<MarketProfileScreen> {
                   ],
                 ),
                 const SizedBox(height: AppSpacing.md),
+                if (catalogStores.contains(market.tradeName))
+                  CatalogProducts(store: market.tradeName, query: _query)
+                else
                 _ProductPrices(
                   marketId: widget.marketId,
                   query: _query,

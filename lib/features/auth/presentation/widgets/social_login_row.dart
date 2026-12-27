@@ -1,123 +1,59 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/config/app_config.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/theme/app_typography.dart';
-import '../../../../l10n/generated/app_localizations.dart';
+import '../../application/auth_controller.dart';
+import '../../data/google_auth.dart';
 
 /// Divisor "ou" + botões de login social (Facebook e Google).
 ///
 /// Por agora são placeholders visuais — os SDKs reais (Facebook Login /
 /// Google Sign-In) entram quando o backend v2 suportar OAuth.
-class SocialLoginRow extends StatelessWidget {
+class SocialLoginRow extends ConsumerWidget {
   const SocialLoginRow({super.key});
 
-  void _comingSoon(BuildContext context) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(
-          content: Text(AppLocalizations.of(context).socialComingSoon)));
+  Future<void> _google(BuildContext context, WidgetRef ref) async {
+    final messenger = ScaffoldMessenger.of(context);
+    void show(String text) =>
+        messenger.showSnackBar(SnackBar(content: Text(text)));
+    // Um backend próprio precisaria validar o token do Firebase.
+    if (!GoogleAuth.ready || AppConfig.fromEnvironment.apiBaseUrl.isNotEmpty) {
+      return show('Login com Google não configurado.');
+    }
+    try {
+      await ref.read(authControllerProvider.notifier).loginWithGoogle();
+    } catch (error) {
+      debugPrint('Login Google: $error');
+      show(GoogleAuth.describe(error));
+    }
   }
 
   @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
+  Widget build(BuildContext context, WidgetRef ref) {
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          children: [
-            const Expanded(child: Divider()),
-            Padding(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-              child: Text(l10n.orDivider, style: AppTypography.caption),
-            ),
-            const Expanded(child: Divider()),
-          ],
+        FilledButton.icon(
+          onPressed: () => _google(context, ref),
+          style: FilledButton.styleFrom(
+            backgroundColor: AppColors.ink,
+            minimumSize: const Size.fromHeight(52),
+          ),
+          icon: const Icon(Icons.account_circle_outlined),
+          label: const Text('Continuar com Google'),
         ),
         const SizedBox(height: AppSpacing.xl),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            _SocialCircle(
-              tooltip: 'Facebook',
-              onTap: () => _comingSoon(context),
-              child: const Icon(Icons.facebook,
-                  color: Color(0xFF1877F2), size: 28),
-            ),
-            const SizedBox(width: AppSpacing.lg),
-            _SocialCircle(
-              tooltip: 'Google',
-              onTap: () => _comingSoon(context),
-              child: const _GoogleGlyph(),
-            ),
-          ],
-        ),
-      ],
-    );
-  }
-}
-
-class _SocialCircle extends StatelessWidget {
-  const _SocialCircle({
-    required this.child,
-    required this.onTap,
-    required this.tooltip,
-  });
-
-  final Widget child;
-  final VoidCallback onTap;
-  final String tooltip;
-
-  @override
-  Widget build(BuildContext context) {
-    return Tooltip(
-      message: tooltip,
-      child: Material(
-        color: AppColors.surface,
-        shape: const CircleBorder(
-          side: BorderSide(color: AppColors.outline),
-        ),
-        child: InkWell(
-          onTap: onTap,
-          customBorder: const CircleBorder(),
-          child: SizedBox.square(
-            dimension: 56,
-            child: Center(child: child),
+        const Row(children: [
+          Expanded(child: Divider()),
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 12),
+            child: Text('ou entre com e-mail'),
           ),
-        ),
-      ),
-    );
-  }
-}
-
-/// "G" multicolor da Google desenhado com shader — evita asset externo.
-class _GoogleGlyph extends StatelessWidget {
-  const _GoogleGlyph();
-
-  @override
-  Widget build(BuildContext context) {
-    return ShaderMask(
-      shaderCallback: (bounds) => const SweepGradient(
-        startAngle: 0.6,
-        colors: [
-          Color(0xFF4285F4), // azul
-          Color(0xFF34A853), // verde
-          Color(0xFFFBBC05), // amarelo
-          Color(0xFFEA4335), // vermelho
-          Color(0xFF4285F4),
-        ],
-      ).createShader(bounds),
-      child: Text(
-        'G',
-        style: GoogleFonts.sora(
-          fontSize: 26,
-          fontWeight: FontWeight.w800,
-          color: Colors.white,
-          height: 1,
-        ),
-      ),
+          Expanded(child: Divider()),
+        ]),
+      ],
     );
   }
 }

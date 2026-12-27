@@ -7,6 +7,7 @@ import 'app.dart';
 import 'core/config/app_config.dart';
 import 'core/mock/demo_overrides.dart';
 import 'core/theme/app_fonts.dart';
+import 'features/auth/data/google_auth.dart';
 import 'features/push/application/push_bootstrap.dart';
 
 Future<void> main() async {
@@ -26,10 +27,19 @@ Future<void> main() async {
       );
   AppFonts.configure();
 
+  await GoogleAuth.init();
+
   // Firebase Messaging Web exige opções Firebase e configuração de service
   // worker. Este projeto não inclui firebase_options.dart; tentar inicializá-lo
   // no navegador só gera erros desnecessários. Push continua ativo no mobile.
-  if (!kIsWeb) await PushBootstrap.init();
+  if (!kIsWeb) {
+    // Falha no push não pode impedir o app de abrir.
+    try {
+      await PushBootstrap.init();
+    } catch (error) {
+      debugPrint('Push indisponível: $error');
+    }
+  }
 
   try {
     // Sem API_BASE_URL, iniciar em modo demonstração com a base local.

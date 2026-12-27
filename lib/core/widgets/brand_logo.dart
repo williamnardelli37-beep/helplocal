@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../theme/app_colors.dart';
 
@@ -15,7 +14,7 @@ class BrandLogo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = GoogleFonts.sora(
+    final style = const TextStyle(fontFamily: 'Urbanist').copyWith(
       fontSize: size,
       fontWeight: FontWeight.w800,
       letterSpacing: -1,

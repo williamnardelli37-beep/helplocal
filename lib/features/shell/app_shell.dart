@@ -1,4 +1,3 @@
-import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -7,7 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/layout/window_class.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/app_colors.dart';
-import '../../core/theme/app_layout.dart';
+import '../../core/theme/glass_surface.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_typography.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -62,7 +61,7 @@ class _AppShellState extends ConsumerState<AppShell> {
 
   void _onDestinationSelected(int i) {
     if (i == _homeIndex || i == _placesIndex) _refreshNearby();
-    final branch = [0, 1, 2, 4][i];
+    final branch = [0, 1, 3, 2, 4][i];
     widget.shell.goBranch(branch, initialLocation: branch == widget.shell.currentIndex);
   }
 
@@ -78,49 +77,43 @@ class _AppShellState extends ConsumerState<AppShell> {
           label: Text('$count'),
           child: Icon(icon),
         );
-    // A lista agora fica dentro da Pesquisa; não existe mais destino Compras.
+    // Ordem nova: o carrinho fica no centro.
     final destinations = [
       (Icons.home_outlined, Icons.home_rounded, l10n.navHome, 0, 0),
       (Icons.place_outlined, Icons.place_rounded, l10n.navPlaces, 0, 1),
-      (Icons.search_rounded, Icons.search_rounded, l10n.navSearch, cartCount, 2),
+      (Icons.shopping_cart_outlined, Icons.shopping_cart_rounded, 'Carrinho', cartCount, 3),
+      (Icons.search_rounded, Icons.search_rounded, l10n.navSearch, 0, 2),
       (Icons.notifications_outlined, Icons.notifications_rounded, l10n.navAlerts, notifCount, 4),
     ];
+    final found = destinations.indexWhere((d) => d.$5 == shell.currentIndex);
+    final selectedIndex = found < 0 ? 0 : found;
 
     final width = MediaQuery.sizeOf(context).width;
-    // Telefones (compact): barra de navegação em baixo, como na v1.
     if (widthClassFor(width) == WidthClass.compact) {
       return Scaffold(
         body: shell,
-        bottomNavigationBar: Padding(
-          padding: const EdgeInsets.fromLTRB(10, 0, 10, 9),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(25),
-            child: BackdropFilter(
-              filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
-              child: Container(
-                decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: .78),
-                  borderRadius: BorderRadius.circular(25),
-                  border: Border.all(color: Colors.white.withValues(alpha: .95)),
-                  boxShadow: [BoxShadow(color: AppColors.tealStrong.withValues(alpha: .08), blurRadius: 22, offset: const Offset(0, 7))],
-                ),
-                child: NavigationBar(
-                  backgroundColor: Colors.transparent,
-                  // Ecrã externo do Fold / Split View: 5 rótulos não cabem.
-                  labelBehavior: context.isNarrow
-                      ? NavigationDestinationLabelBehavior.onlyShowSelected
-                      : null,
-                  selectedIndex: ([0, 1, 2, 4].indexOf(shell.currentIndex) < 0 ? 2 : [0, 1, 2, 4].indexOf(shell.currentIndex)),
-                  onDestinationSelected: _onDestinationSelected,
-                  destinations: [
-                    for (final (icon, selected, label, count, branch) in destinations)
-                      NavigationDestination(
-                        icon: badged(icon, count),
-                        selectedIcon: badged(selected, count),
-                        label: label,
-                      ),
-                  ],
-                ),
+        bottomNavigationBar: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(14, 0, 14, 10),
+            child: GlassSurface(
+              tint: AppColors.ink,
+              opacity: .82,
+              radius: 36,
+              child: NavigationBar(
+                backgroundColor: Colors.transparent,
+                labelBehavior: context.isNarrow
+                    ? NavigationDestinationLabelBehavior.onlyShowSelected
+                    : null,
+                selectedIndex: selectedIndex,
+                onDestinationSelected: _onDestinationSelected,
+                destinations: [
+                  for (final (icon, selected, label, count, _) in destinations)
+                    NavigationDestination(
+                      icon: badged(icon, count),
+                      selectedIcon: badged(selected, count),
+                      label: label,
+                    ),
+                ],
               ),
             ),
           ),
@@ -128,59 +121,112 @@ class _AppShellState extends ConsumerState<AppShell> {
       );
     }
 
-    // Tablets e dobráveis abertos: rail à esquerda. Só ícones (com
-    // tooltip) até 1200 dp; com rótulos a partir daí (decisão A5).
-    final extended = width >= AppBreakpoints.railExtended;
-    final railWidth =
-        extended ? AppLayout.railExtendedWidth : AppLayout.railWidth;
+    final labels = width >= 900;
     return Scaffold(
-      body: Row(
+      body: Column(
         children: [
-          // Contentor próprio: a navegação lê-se como um bloco, antes do
-          // conteúdo.
-          Semantics(
-            container: true,
-            child: NavigationRail(
-            key: const Key('app-rail'),
-            extended: extended,
-            minWidth: AppLayout.railWidth,
-            minExtendedWidth: AppLayout.railExtendedWidth,
-            labelType: NavigationRailLabelType.none,
-            selectedIndex: ([0, 1, 2, 4].indexOf(shell.currentIndex) < 0 ? 2 : [0, 1, 2, 4].indexOf(shell.currentIndex)),
-            onDestinationSelected: _onDestinationSelected,
-            trailingAtBottom: true,
-            trailing: Padding(
-              padding: const EdgeInsets.only(bottom: AppSpacing.xl),
-              child: _ProfileButton(extended: extended),
-            ),
-            destinations: [
-              for (final (icon, selected, label, count, branch) in destinations)
-                NavigationRailDestination(
-                  icon: Tooltip(
-                      message: extended ? '' : label,
-                      child: badged(icon, count)),
-                  selectedIcon: badged(selected, count),
-                  label: Text(label),
+          SafeArea(
+            bottom: false,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+              child: GlassSurface(
+                key: const Key('app-rail'),
+                tint: AppColors.ink,
+                opacity: .86,
+                radius: 36,
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                child: Row(
+                  children: [
+                    if (labels)
+                      Text('HelpLocal',
+                          style: AppTypography.title.copyWith(color: Colors.white)),
+                    Expanded(
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          for (var i = 0; i < destinations.length; i++)
+                            _TopItem(
+                              icon: badged(
+                                  i == selectedIndex
+                                      ? destinations[i].$2
+                                      : destinations[i].$1,
+                                  destinations[i].$4),
+                              label: destinations[i].$3,
+                              showLabel: labels,
+                              selected: i == selectedIndex,
+                              onTap: () => _onDestinationSelected(i),
+                            ),
+                        ],
+                      ),
+                    ),
+                    const _ProfileButton(extended: false),
+                  ],
                 ),
-            ],
+              ),
+            ),
           ),
-          ),
-          const VerticalDivider(width: 1, thickness: 1),
           Expanded(
-            // Os ecrãs medem-se pela largura sem a rail.
-            child: PaneWidth(
-              width: width - railWidth - 1,
-              left: railWidth + 1,
-              // Contentor próprio: a página aberta bloqueia a leitura do
-              // que foi pintado antes dela **no mesmo contentor** — sem
-              // isto a rail desaparecia para os leitores de ecrã.
-              child: Semantics(container: true, child: shell),
+            child: MediaQuery.removePadding(
+              context: context,
+              removeTop: true,
+              child: PaneWidth(
+                width: width,
+                left: 0,
+                child: Semantics(container: true, child: shell),
+              ),
             ),
           ),
         ],
       ),
     );
   }
+}
+
+class _TopItem extends StatelessWidget {
+  const _TopItem({
+    required this.icon,
+    required this.label,
+    required this.showLabel,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final Widget icon;
+  final String label;
+  final bool showLabel, selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 3),
+        child: Tooltip(
+          message: showLabel ? '' : label,
+          child: Material(
+            color: selected ? AppColors.tealStrong : Colors.transparent,
+            shape: const StadiumBorder(),
+            child: InkWell(
+              customBorder: const StadiumBorder(),
+              onTap: onTap,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                child: IconTheme(
+                  data: const IconThemeData(color: Colors.white),
+                  child: Row(children: [
+                    icon,
+                    if (showLabel)
+                      Padding(
+                        padding: const EdgeInsets.only(left: 8),
+                        child: Text(label,
+                            style: AppTypography.bodyStrong
+                                .copyWith(color: Colors.white)),
+                      ),
+                  ]),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
 }
 
 /// Avatar do utilizador no fim da rail → perfil.
@@ -214,7 +260,8 @@ class _ProfileButton extends ConsumerWidget {
                   Padding(
                     padding: const EdgeInsets.only(left: AppSpacing.md),
                     child: Text(user?.firstName ?? '',
-                        style: AppTypography.bodyStrong),
+                        style: AppTypography.bodyStrong
+                            .copyWith(color: Colors.white)),
                   ),
                 ])
               : avatar,

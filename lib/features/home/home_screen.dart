@@ -12,6 +12,8 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_layout.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_typography.dart';
+import '../../core/theme/glass_surface.dart';
+import '../notes/notes_screen.dart';
 import '../../core/widgets/async_error_view.dart';
 import '../../core/widgets/email_unverified_banner.dart';
 import '../../core/widgets/market_logo.dart';
@@ -89,85 +91,47 @@ class HomeScreen extends ConsumerWidget {
               physics: const AlwaysScrollableScrollPhysics(),
               padding: const EdgeInsets.symmetric(vertical: AppSpacing.lg),
               children: [
-                // ── Cabeçalho ────────────────────────────────────────
                 Padding(
-                  padding: contentPadding(
-                    context,
-                    maxWidth: AppLayout.maxGridWidth,
-                  ),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
+                  padding: contentPadding(context,
+                      maxWidth: AppLayout.maxGridWidth),
+                  child: GlassSurface(
+                    tint: AppColors.ink,
+                    opacity: .86,
+                    padding: const EdgeInsets.all(AppSpacing.xxl),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Row(children: [
+                          Expanded(
+                            child: Text(
                               l10n.homeWelcome(user?.firstName ?? ''),
                               style: AppTypography.display
-                                  .copyWith(fontSize: 26),
-                            ),
-                            if (user != null &&
-                                user.address.short.isNotEmpty) ...[
-                              const SizedBox(height: AppSpacing.xs),
-                              Row(
-                                children: [
-                                  const Icon(Icons.place_outlined,
-                                      size: 14, color: AppColors.grey),
-                                  const SizedBox(width: AppSpacing.xs),
-                                  Expanded(
-                                    child: Text(
-                                      user.address.short,
-                                      style: AppTypography.caption,
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ],
-                        ),
-                      ),
-                      // Galeria do design system: ferramenta interna, só
-                      // em debug.
-                      if (ref.watch(devToolsProvider))
-                        IconButton(
-                          tooltip: l10n.designSystem,
-                          onPressed: () =>
-                              context.push(AppRoutes.designSystem),
-                          icon: const Icon(Icons.palette_outlined),
-                        ),
-                      // Avatar → perfil (o sair vive lá). Com a rail o avatar
-                      // está no fim dela.
-                      if (context.isCompact)
-                        Padding(
-                        padding: const EdgeInsets.only(left: 4),
-                        child: InkWell(
-                          onTap: () => context.push(AppRoutes.profile),
-                          customBorder: const CircleBorder(),
-                          child: Container(
-                            width: 40,
-                            height: 40,
-                            alignment: Alignment.center,
-                            decoration: const BoxDecoration(
-                              color: AppColors.tealSoft,
-                              shape: BoxShape.circle,
-                            ),
-                            child: Text(
-                              (user?.firstName ?? '?')
-                                  .substring(0, 1)
-                                  .toUpperCase(),
-                              style: AppTypography.title.copyWith(
-                                  color: AppColors.tealDark),
+                                  .copyWith(fontSize: 30, color: Colors.white),
                             ),
                           ),
+                          if (context.isCompact)
+                            IconButton(
+                              tooltip: l10n.profileTitle,
+                              color: Colors.white,
+                              onPressed: () => context.push(AppRoutes.profile),
+                              icon: const Icon(Icons.person_outline_rounded),
+                            ),
+                        ]),
+                        if (user != null && user.address.short.isNotEmpty)
+                          Text(user.address.short,
+                              style: AppTypography.caption
+                                  .copyWith(color: Colors.white70)),
+                        const SizedBox(height: AppSpacing.xl),
+                        FilledButton.icon(
+                          onPressed: () => context.go(AppRoutes.search),
+                          icon: const Icon(Icons.search_rounded),
+                          label: Text(l10n.shortcutProducts),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
-                const SizedBox(height: AppSpacing.xl),
+                const SizedBox(height: AppSpacing.lg),
 
                 // ── Email por confirmar (D1) ─────────────────────────
                 if (user != null && !user.emailVerified) ...[
@@ -175,49 +139,32 @@ class HomeScreen extends ConsumerWidget {
                   const SizedBox(height: AppSpacing.lg),
                 ],
 
-                // ── Banners ──────────────────────────────────────────
-                BannerCarousel(banners: bannersAsync.value ?? const []),
-                if ((bannersAsync.value ?? const []).isNotEmpty)
-                  const SizedBox(height: AppSpacing.xxl),
-
-                // ── Atalhos ──────────────────────────────────────────
                 Padding(
-                  padding: contentPadding(
-                    context,
-                    maxWidth: AppLayout.maxGridWidth,
-                  ),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: _ShortcutCard(
-                          label: l10n.shortcutProducts,
-                          icon: Icons.shopping_basket_rounded,
-                          tint: AppTints.grocery,
-                          onTap: () => context.go(AppRoutes.search),
-                        ),
-                      ),
-                      const SizedBox(width: AppSpacing.md),
-                      Expanded(
-                        child: _ShortcutCard(
-                          label: l10n.shortcutFuel,
-                          icon: Icons.local_gas_station_rounded,
-                          tint: AppTints.fuel,
-                          onTap: () => context.push(AppRoutes.fuel),
-                        ),
-                      ),
-                      const SizedBox(width: AppSpacing.md),
-                      Expanded(
-                        child: _ShortcutCard(
-                          label: 'Buscar com IA',
-                          icon: Icons.auto_awesome,
-                          tint: AppTints.grocery,
-                          onTap: () => context.push(AppRoutes.aiSearch),
-                        ),
-                      ),
-                    ],
-                  ),
+                  padding: contentPadding(context,
+                      maxWidth: AppLayout.maxGridWidth),
+                  child: LayoutBuilder(builder: (context, box) {
+                    final columns = box.maxWidth >= 640 ? 4 : 2;
+                    final tile = (box.maxWidth - (columns - 1) * AppSpacing.md) /
+                        columns;
+                    return Wrap(
+                      spacing: AppSpacing.md,
+                      runSpacing: AppSpacing.md,
+                      children: [
+                        for (final (label, icon, tap) in <(String, IconData, VoidCallback)>[
+                          ('Carrinho', Icons.shopping_cart_rounded, () => context.go(AppRoutes.cart)),
+                          (l10n.shortcutFuel, Icons.local_gas_station_rounded, () => context.push(AppRoutes.fuel)),
+                          ('Notas', Icons.sticky_note_2_rounded, () => openNotes(context)),
+                          ('Buscar com IA', Icons.auto_awesome, () => context.push(AppRoutes.aiSearch)),
+                        ])
+                          SizedBox(
+                            width: tile,
+                            child: _ShortcutCard(label: label, icon: icon, onTap: tap),
+                          ),
+                      ],
+                    );
+                  }),
                 ),
-                const SizedBox(height: AppSpacing.xxxl),
+                const SizedBox(height: AppSpacing.xxl),
 
                 // ── Mercados próximos ────────────────────────────────
                 Padding(
@@ -267,6 +214,11 @@ class HomeScreen extends ConsumerWidget {
                     ),
                   );
                 }),
+                // ── Banners ──────────────────────────────────────────
+                BannerCarousel(banners: bannersAsync.value ?? const []),
+                if ((bannersAsync.value ?? const []).isNotEmpty)
+                  const SizedBox(height: AppSpacing.xxl),
+
                 const SizedBox(height: AppSpacing.lg),
               ],
               ),
@@ -282,49 +234,33 @@ class _ShortcutCard extends StatelessWidget {
   const _ShortcutCard({
     required this.label,
     required this.icon,
-    required this.tint,
     required this.onTap,
   });
 
   final String label;
   final IconData icon;
-
-  /// Cor do atalho: o cartão inteiro fica tingido, o ícone num quadrado
-  /// branco.
-  final AppTint tint;
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: tint.background,
-      borderRadius: BorderRadius.circular(AppRadius.lg),
-      child: InkWell(
+  Widget build(BuildContext context) => GlassSurface(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(AppRadius.lg),
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.xl),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                width: 48,
-                height: 48,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: AppColors.surface,
-                  borderRadius: BorderRadius.circular(AppRadius.md),
-                ),
-                child: Icon(icon, size: 26, color: tint.foreground),
-              ),
-              const SizedBox(height: AppSpacing.lg),
-              Text(label, style: AppTypography.title),
-            ],
-          ),
+        padding: const EdgeInsets.all(AppSpacing.xl),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            CircleAvatar(
+              radius: 24,
+              backgroundColor: AppColors.tealStrong,
+              child: Icon(icon, color: Colors.white),
+            ),
+            const SizedBox(height: AppSpacing.lg),
+            Text(label,
+                style: AppTypography.title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis),
+          ],
         ),
-      ),
-    );
-  }
+      );
 }
 
 class _NearbyMarketCard extends StatelessWidget {
@@ -341,7 +277,7 @@ class _NearbyMarketCard extends StatelessWidget {
     // Sem logótipo, a inicial ganha uma cor própria do mercado.
     final tint = AppTints.forName(market.tradeName);
     return Material(
-      color: AppColors.surface,
+      color: Colors.white.withValues(alpha: .55),
       borderRadius: BorderRadius.circular(AppRadius.lg),
       child: InkWell(
         onTap: onTap,

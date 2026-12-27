@@ -1,3 +1,26 @@
+# HelpLocal
+
+## Iniciar no Terminal (Mac)
+
+Precisa de Flutter 3.44 (ou fvm) e Node 22.
+
+```bash
+git clone https://github.com/williamnardelli37-beep/helplocal.git
+cd helplocal
+./rodar.sh
+```
+
+Quando aparecer "is being served", abra http://127.0.0.1:8080.
+
+Para o login e as notas na nuvem, copie `firebase_config.exemplo.json` para
+`firebase_config.json` e preencha com os dados do Console do Firebase. Sem esse
+arquivo o app abre no modo de demonstração.
+
+Mais detalhes: [CLOUDFLARE.md](CLOUDFLARE.md), [FIREBASE.md](FIREBASE.md) e
+[SEGURANCA.md](SEGURANCA.md).
+
+---
+
 # HelpLocal Mobile — v2
 
 Nova versão do app **HelpLocal**, reconstruída de raiz com as versões mais recentes de todas as tecnologias da stack. Substitui a [v1](https://github.com/HelpLocal-com-br/helplocal_mobile) (Flutter 3.13 / Riverpod 2).
@@ -92,7 +115,7 @@ Na primeira execução, rode apenas:
 ./run_app.sh
 ```
 
-O script `run_app.sh` prepara as dependências Flutter, configura o runtime Web do llamadart e abre o HelpLocal no navegador. O modelo GGUF local só é baixado na primeira pesquisa que precisa de interpretação por IA.
+O script `run_app.sh` prepara as dependências Flutter e abre o HelpLocal no navegador. Para publicar no Firebase, veja `FIREBASE.md`.
 
 O script requer Flutter e Dart já instalados. Ele não instala Python, Ollama ou serviços de IA externos.
 
@@ -250,7 +273,7 @@ As fontes Sora e Manrope estão em `assets/google_fonts/` (licença OFL ao lado)
 
 ## Pesquisa ao vivo com IA local leve
 
-A pesquisa usa `llamadart`/`llama.cpp` dentro do próprio app, sem servidor Python e sem Ollama. O modelo SmolLM2-135M-Instruct Q4_K_M (arquivo GGUF de aproximadamente 105 MB) é baixado sob demanda e fica em cache. A inferência usa contexto de 512 tokens, uma thread e uma sequência; o runtime descarrega o modelo após 90 segundos sem uso.
+A interpretação da busca usa o SmolLM2 no aparelho. O Gemini no servidor pode assumir (ver `FIREBASE.md`).
 
 A pesquisa de produtos não depende da IA generativa nem do OpenStreetMap. A classificação entre produto e local é determinística para impedir que nomes de produtos sejam enviados ao serviço de mapas. A busca usa adaptadores isolados para os catálogos online Zaffari, Andreazza e Carrefour no perfil de Caxias do Sul. O Stok Center está cadastrado, mas não fornece resultados até validarmos uma fonte oficial pública de catálogo. Outras cidades dependem de validação de atendimento e fonte local. Lojas físicas são consultadas separadamente via OpenStreetMap/Overpass.
 
@@ -268,7 +291,7 @@ O consumo de memória depende do navegador, sistema e runtime. O modelo é quant
 
 ## Inicialização do HelpLocal
 
-Na raiz de `mobile-main`, execute `./run_app.sh`. O script usa Flutter/Dart, sem Python e sem servidor auxiliar. O modelo SmolLM2 GGUF é baixado sob demanda pelo próprio app.
+Na raiz do projeto, execute `python3 run_app.py`. A IA roda no aparelho (ver `FIREBASE.md`).
 
 ### Busca de produtos reais
 

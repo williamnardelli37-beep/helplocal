@@ -917,7 +917,7 @@ abstract class AppLocalizations {
   /// No description provided for @detailPickCompare.
   ///
   /// In pt, this message translates to:
-  /// **'Seleccione os itens no carrinho e toque em COMPARAR para ver os mercados aqui.'**
+  /// **'Selecione os itens no carrinho e toque em COMPARAR para ver os mercados aqui.'**
   String get detailPickCompare;
 
   /// No description provided for @detailPickSetting.

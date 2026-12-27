@@ -1,10 +1,11 @@
+import 'resilient_fetch.dart';
 import 'dart:convert';
 import 'dart:math' as math;
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart';
-import 'local_search_ai.dart';
+import 'search_ai.dart';
 import '../auth/application/auth_controller.dart';
 
 class AiPlace {
@@ -126,7 +127,7 @@ class AiSearchClient {
       // O interpretador local é auxiliar: falha de runtime/modelo não pode
       // impedir a consulta aos catálogos oficiais.
       try {
-        intent = await LocalSearchAi.instance.understand(query);
+        intent = await SearchAi.instance.understand(query);
       } catch (_) {
         intent = null;
       }
@@ -139,14 +140,20 @@ class AiSearchClient {
     // próximos retornados com as coordenadas do dispositivo.
 
     const providers = <String>['zaffari', 'andreazza', 'carrefour'];
+    var failures = 0;
     final responses = await Future.wait(providers.map((provider) async {
       try {
-        return await _searchOfficialCatalog(provider, q);
+        return await _catalog(provider, q);
       } catch (_) {
         // Falha isolada por supermercado. Não substitui por dados inventados.
+        failures++;
         return const <AiProduct>[];
       }
     }));
+    // Sem rede ou proxy: mostrar erro em vez de "nenhum resultado".
+    if (failures == providers.length) {
+      throw StateError('Não foi possível acessar os catálogos. Verifique a internet e tente novamente.');
+    }
     final products = <AiProduct>[];
     final seen = <String>{};
     for (final group in responses) {
@@ -165,6 +172,19 @@ class AiSearchClient {
     return products.take(60).toList(growable: false);
   }
 
+  static final _fetch = ResilientFetch<List<AiProduct>>();
+
+  /// Sem resultado com a frase toda, tenta só as duas primeiras palavras.
+  Future<List<AiProduct>> _catalog(String provider, String q) async {
+    Future<List<AiProduct>> load(String term) => _fetch.run(
+        '$provider|${_fold(term)}',
+        () => _searchOfficialCatalog(provider, term));
+    final found = await load(q);
+    final words = q.split(RegExp(r'\s+'));
+    if (found.isNotEmpty || words.length < 3) return found;
+    return load(words.take(2).join(' '));
+  }
+
   Future<List<AiProduct>> _searchOfficialCatalog(String provider, String q) async {
     final Uri uri;
     if (kIsWeb) {
@@ -172,7 +192,11 @@ class AiSearchClient {
       if (proxyBase.isEmpty) {
         throw StateError('Proxy local dos catálogos não foi iniciado. Execute ./run_app.sh.');
       }
-      uri = Uri.parse('$proxyBase/api/products/search').replace(queryParameters: {'provider': provider, 'q': q});
+      // "/" = mesmo endereço do site (publicação no Cloudflare).
+      final base = proxyBase == '/' ? '' : proxyBase;
+      uri = Uri.base
+          .resolve('$base/api/products/search')
+          .replace(queryParameters: {'provider': provider, 'q': q});
     } else {
       final hosts = <String, String>{
         'zaffari': 'www.zaffari.com.br',
@@ -265,18 +289,20 @@ class AiSearchClient {
     return uri.toString();
   }
 
-  Future<AiSearchResult> search(String query, LatLng origin, {double radiusKm = 8}) async {
+  Future<AiSearchResult> search(String query, LatLng origin, {double radiusKm = 8, bool useAi = true}) async {
     // Reutiliza o classificador local leve já usado pelo HelpLocal; a descoberta
     // dos estabelecimentos continua vindo dos dados geográficos do OpenStreetMap.
-    final intent = await LocalSearchAi.instance.understand(query);
-    final q = _fold(intent.query);
+    final intent = useAi ? await SearchAi.instance.understand(query) : null;
+    final q = _fold(intent?.query ?? query);
     // A classificação da frase original protege categorias específicas
     // (ex.: conveniência e carregadores) de qualquer normalização do modelo.
     final originalKind = classifyPlaceQuery(query);
     final kind = originalKind == 'supermercado' ? classifyPlaceQuery(q) : originalKind;
-    final filters = filtersForPlaceQuery(q);
-    final safeRadiusKm = radiusKm.clamp(1, 30).toDouble();
+    final filters = List<String>.of(_filters[kind] ?? _filters['supermercado']!);
+    final safeRadiusKm = radiusKm.clamp(1, 50).toDouble();
     final around = (safeRadiusKm * 1000).round();
+    // Postos que também informam recarga elétrica no OpenStreetMap.
+    if (kind == 'eletrico') filters.add('["amenity"="fuel"]["fuel:electricity"="yes"]');
     final clauses = <String>[];
     for (final filter in filters) {
       for (final element in ['node', 'way', 'relation']) {
@@ -317,7 +343,7 @@ class AiSearchClient {
           // ser suficientes para abrir a rota no mapa.
           final name = rawName.isNotEmpty
               ? rawName
-              : (kind == 'eletrico' ? 'Carregador elétrico' : 'Posto sem nome');
+              : (kind == 'eletrico' ? 'Carregador elétrico' : kind == 'conveniencia' ? 'Conveniência sem nome' : 'Posto sem nome');
           final lat = (center['lat'] as num).toDouble(); final lng = (center['lon'] as num).toDouble();
           final key = '$name-${lat.toStringAsFixed(4)}-${lng.toStringAsFixed(4)}';
           if (!seen.add(key)) continue;
@@ -325,7 +351,11 @@ class AiSearchClient {
           final address = [street, tags['addr:place'] ?? tags['addr:suburb'], tags['addr:city'] ?? tags['addr:municipality'], tags['addr:postcode']].where((v) => v != null && v.toString().isNotEmpty).join(', ');
           final prices = _fuelPrices(tags);
           final fuelTypes = _fuelTypes(tags);
-          final services = _placeServices(tags);
+          if (kind == 'eletrico' && tags['access'] == 'private') continue;
+          final services = [
+            if (kind == 'eletrico') ..._chargerDetails(tags),
+            ..._placeServices(tags),
+          ];
           final website = _https(tags['contact:website'] ?? tags['website']);
           places.add(AiPlace(
             id: (e['id'] as num?)?.toInt() ?? places.length,
@@ -346,7 +376,7 @@ class AiSearchClient {
           ));
         }
         places.sort((a, b) => a.distanceKm.compareTo(b.distanceKm));
-        return AiSearchResult(places: places.take(80).toList(), usedAi: intent.usedModel, radiusKm: safeRadiusKm);
+        return AiSearchResult(places: places.take(80).toList(), usedAi: intent?.usedModel ?? false, radiusKm: safeRadiusKm);
       } catch (e) { errors.add('$endpoint: $e'); }
     }
     throw Exception('Serviços de mapas indisponíveis. ${errors.join(' | ')}');
@@ -413,6 +443,25 @@ class AiSearchClient {
         if (['yes', 'true', '1'].contains(tags[entry.key]?.toString().toLowerCase()))
           entry.value,
     ].toSet().toList();
+  }
+
+  static List<String> _chargerDetails(Map<String, dynamic> tags) {
+    const sockets = {
+      'socket:type2': 'Tipo 2',
+      'socket:type2_combo': 'CCS2',
+      'socket:chademo': 'CHAdeMO',
+      'socket:type1': 'Tipo 1',
+      'socket:tesla_supercharger': 'Tesla',
+    };
+    return [
+      for (final e in sockets.entries)
+        if (tags[e.key] != null && tags[e.key] != 'no')
+          tags['${e.key}:output'] == null
+              ? e.value
+              : '${e.value} ${tags['${e.key}:output']}',
+      if (tags['fee'] == 'no') 'Gratuito',
+      if (tags['fee'] == 'yes') 'Pago',
+    ];
   }
 
   static List<String> _placeServices(Map<String, dynamic> tags) {

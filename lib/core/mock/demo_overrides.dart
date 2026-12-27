@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
@@ -48,7 +49,13 @@ List<Override> demoOverrides(MockDb db) => [
       compareRepositoryProvider
           .overrideWith((ref) => MockCompareRepository(ref)),
       cartRepositoryProvider.overrideWith((ref) => MockCartRepository(ref)),
-      fuelRepositoryProvider.overrideWith((ref) => MockFuelRepository(ref)),
+      fuelRepositoryProvider.overrideWith((ref) {
+        // Com FUEL_API_URL, os combustíveis vêm do banco local (server/).
+        const url = String.fromEnvironment('FUEL_API_URL');
+        return url.isEmpty
+            ? MockFuelRepository(ref)
+            : ApiFuelRepository(Dio(BaseOptions(baseUrl: url)));
+      }),
       contentRepositoryProvider
           .overrideWith((ref) => MockContentRepository(ref)),
       deviceRepositoryProvider.overrideWith((ref) => MockDeviceRepository()),

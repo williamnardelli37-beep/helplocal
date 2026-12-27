@@ -44,6 +44,8 @@ dependencies:
   url_launcher: ^6.3.2
   flutter_secure_storage: ^11.1.1
   firebase_core: ^4.15.0
+  firebase_auth: ^6.0.0
+  firebase_app_check: ^0.4.0
   firebase_messaging: ^16.7.0
   flutter_local_notifications: ^22.3.1
 dev_dependencies:
@@ -78,6 +80,19 @@ flutter_launcher_icons:
   adaptive_icon_foreground: "assets/logo/app_icon_foreground.png"
 
 flutter:
+  fonts:
+    - family: Urbanist
+      fonts:
+        - asset: assets/urbanist/Urbanist-400.ttf
+          weight: 400
+        - asset: assets/urbanist/Urbanist-500.ttf
+          weight: 500
+        - asset: assets/urbanist/Urbanist-600.ttf
+          weight: 600
+        - asset: assets/urbanist/Urbanist-700.ttf
+          weight: 700
+        - asset: assets/urbanist/Urbanist-800.ttf
+          weight: 800
   uses-material-design: true
   generate: true
 

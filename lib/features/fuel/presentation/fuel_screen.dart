@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../core/config/app_config.dart';
 import '../../../core/layout/adaptive_grid.dart';
 import '../../../core/layout/content_width.dart';
 import '../../../core/layout/window_class.dart';
@@ -32,6 +33,9 @@ class _FuelScreenState extends ConsumerState<FuelScreen> {
   String _nearbyFilter = 'posto';
   Future<List<AiSearchResult>>? _nearbyFuture;
   LatLng? _loadedOrigin;
+  int _radiusKm = 5;
+  // Uma consulta por categoria e raio: evita o limite do serviço de mapas.
+  final _cache = <String, Future<List<AiSearchResult>>>{};
 
   @override
   Widget build(BuildContext context) {
@@ -69,14 +73,34 @@ class _FuelScreenState extends ConsumerState<FuelScreen> {
                     setState(() {
                       _showNearby = true;
                       _nearbyFilter = option.$1;
-                      if (nearbyOrigin != null) {
-                        _nearbyFuture = _loadNearby(nearbyOrigin);
-                      }
+                      // Carregadores são mais raros: raio inicial maior.
+                      _radiusKm = option.$1 == 'eletrico' ? 25 : 5;
+                      _nearbyFuture = null;
                     });
                   },
                 ),
             ]),
           ),
+          const SizedBox(height: AppSpacing.sm),
+          if (_showNearby || AppConfig.fromEnvironment.apiBaseUrl.isEmpty)
+            Padding(
+              padding: contentPadding(context, maxWidth: AppLayout.maxGridWidth),
+              child: _showNearby
+                  ? Wrap(spacing: AppSpacing.sm, children: [
+                      for (final km in _nearbyFilter == 'eletrico'
+                          ? const [10, 25, 50]
+                          : const [5, 10, 20])
+                        ChoiceChip(
+                          label: Text('$km km'),
+                          selected: _radiusKm == km,
+                          onSelected: (_) => setState(() {
+                            _radiusKm = km;
+                            _nearbyFuture = null;
+                          }),
+                        ),
+                    ])
+                  : const Text('Preços de demonstração. Confirme no posto.'),
+            ),
           const SizedBox(height: AppSpacing.sm),
           if (_showNearby)
             Expanded(child: _nearbyContent(origin, nearbyOrigin))
@@ -165,13 +189,20 @@ class _FuelScreenState extends ConsumerState<FuelScreen> {
   }
 
   Future<List<AiSearchResult>> _loadNearby(LatLng origin) {
+    if (_loadedOrigin != origin) _cache.clear();
     _loadedOrigin = origin;
-    final client = ref.read(aiSearchClientProvider);
-    return Future.wait([
-      client.search('posto de combustível gasolina diesel GNV', origin, radiusKm: 12),
-      client.search('carregador elétrico estação de recarga', origin, radiusKm: 20),
-      client.search('loja de conveniência próxima', origin, radiusKm: 8),
-    ]);
+    final query = switch (_nearbyFilter) {
+      'eletrico' => 'carregador elétrico',
+      'conveniencia' => 'loja de conveniência',
+      _ => 'posto de combustível',
+    };
+    final radius = _radiusKm.toDouble();
+    return _cache.putIfAbsent(
+        '$_nearbyFilter-$_radiusKm',
+        () async => [
+              await ref.read(aiSearchClientProvider).search(query, origin,
+                  radiusKm: radius, useAi: false),
+            ]);
   }
 
   Widget _nearbyContent(origin, nearbyOrigin) {
@@ -193,6 +224,7 @@ class _FuelScreenState extends ConsumerState<FuelScreen> {
         }
         if (snapshot.hasError) {
           return AsyncErrorView(error: snapshot.error!, onRetry: () => setState(() {
+            _cache.remove('$_nearbyFilter-$_radiusKm');
             _nearbyFuture = _loadNearby(nearbyOrigin);
           }));
         }
@@ -226,6 +258,7 @@ class _FuelScreenState extends ConsumerState<FuelScreen> {
               '${place.distanceKm.toStringAsFixed(1)} km',
               if (place.brand != null) place.brand!,
               if (place.address != null) place.address!,
+              if (electric) ...place.services.take(4),
               if (place.fuelTypes.isNotEmpty) place.fuelTypes.join(', '),
               for (final price in place.prices.take(2)) '${price['type']}: R\$ ${_formatFuelPrice(price['price'])}',
             ].join(' · ');

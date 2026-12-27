@@ -93,7 +93,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
       useRootNavigator: true,
       isScrollControlled: flex,
       useSafeArea: flex,
-      backgroundColor: AppColors.background,
+      backgroundColor: Colors.transparent,
       shape: const RoundedRectangleBorder(
         borderRadius:
             BorderRadius.vertical(top: Radius.circular(AppRadius.xl)),

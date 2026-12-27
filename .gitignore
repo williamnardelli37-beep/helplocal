@@ -53,3 +53,9 @@ test/failures/
 
 # Capturas das lojas: geradas por tool/store_screenshots_test.dart
 store/screenshots/
+
+firebase_config.json
+server/*.db
+__pycache__/
+functions/node_modules/
+pc/token.txt

@@ -326,7 +326,7 @@ class _AiSearchScreenState extends ConsumerState<AiSearchScreen> {
   Widget build(BuildContext context) {
     final places = _result?.places ?? const <AiPlace>[];
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: Colors.transparent,
       appBar: AppBar(
         title: const Text('Pesquisar produtos'),
         actions: [

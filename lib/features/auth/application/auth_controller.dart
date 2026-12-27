@@ -2,12 +2,18 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../core/config/app_config.dart';
 import '../../../core/network/api_client.dart';
+import '../../../core/network/cloud_notes.dart';
+import '../../compare/application/compare_history_controller.dart';
+import '../../search/application/search_history_controller.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/network/token_storage.dart';
 import '../../push/application/push_controller.dart';
 import '../data/auth_repository.dart';
+import '../data/google_auth.dart';
 
 /// Estado global de autenticação (Riverpod 3 `AsyncNotifier`).
 ///
@@ -36,6 +42,18 @@ class AuthController extends AsyncNotifier<AuthSession?> {
   /// refresh falhado) limpa; erro de rede mantém a cache.
   Future<void> _revalidate() async {
     try {
+      // Sessão Google não existe no repositório local.
+      final tokens = await ref.read(tokenStorageProvider).readTokens();
+      if (tokens?.accessToken.startsWith('google-') ?? false) {
+        // Conta do Firebase: só a confirmação do e-mail pode ter mudado.
+        if (!await GoogleAuth.emailVerified()) return;
+        final current = state.value;
+        if (current == null || current.user.emailVerified) return;
+        final user = current.user.copyWith(emailVerifiedAt: DateTime.now());
+        await ref.read(tokenStorageProvider).writeUser(user);
+        state = AsyncData(current.copyWith(user: user));
+        return;
+      }
       final user = await ref.read(authRepositoryProvider).me();
       final current = state.value;
       if (current == null) return;
@@ -75,37 +93,125 @@ class AuthController extends AsyncNotifier<AuthSession?> {
     state = const AsyncData(null);
   }
 
+  /// Com Firebase configurado (e sem backend próprio), as contas são dele.
+  bool get _firebaseAccounts =>
+      GoogleAuth.ready && AppConfig.fromEnvironment.apiBaseUrl.isEmpty;
+
   Future<void> login(
       {required String identifier, required String password}) async {
     state = const AsyncLoading();
     state = await AsyncValue.guard(() async {
-      final session = await ref
-          .read(authRepositoryProvider)
-          .login(identifier: identifier, password: password);
+      final AuthSession session;
+      if (_firebaseAccounts) {
+        try {
+          session = _firebaseSession(
+              await GoogleAuth.withEmail(identifier.trim(), password));
+        } catch (_) {
+          throw InvalidCredentialsException();
+        }
+      } else {
+        session = await ref
+            .read(authRepositoryProvider)
+            .login(identifier: identifier, password: password);
+      }
       await _persist(session);
       _syncPush(session.user.id);
       return session;
     });
+  }
+
+  AuthSession _firebaseSession(
+      ({String uid, String name, String email, bool verified}) account) {
+    final id = account.uid.codeUnits
+        .fold<int>(0, (h, c) => (h * 31 + c) & 0x7fffffff);
+    final expires = DateTime.now().add(const Duration(days: 30));
+    return AuthSession(
+      tokens: AuthTokens(
+        accessToken: 'google-$id',
+        accessExpiresAt: expires,
+        refreshToken: 'google-$id',
+        refreshExpiresAt: expires,
+      ),
+      user: User(
+        id: id,
+        name: account.name,
+        email: account.email,
+        emailVerifiedAt: account.verified ? DateTime.now() : null,
+        phone: '',
+        cpf: '',
+        address: const Address(),
+      ),
+    );
+  }
+
+  Future<void> loginWithGoogle() async {
+    final session = _firebaseSession(await GoogleAuth.signIn());
+    await _persist(session);
+    state = AsyncData(session);
+    _syncPush(session.user.id);
   }
 
   Future<void> register(RegisterData data) async {
     state = const AsyncLoading();
     state = await AsyncValue.guard(() async {
-      final session = await ref.read(authRepositoryProvider).register(data);
+      final AuthSession session;
+      if (_firebaseAccounts) {
+        try {
+          session = _firebaseSession(await GoogleAuth.withEmail(
+              data.email.trim(), data.password,
+              newName: data.name));
+        } catch (_) {
+          throw const ApiException(
+              statusCode: 422,
+              message: 'Não foi possível criar a conta. O e-mail já pode estar em uso.');
+        }
+      } else {
+        session = await ref.read(authRepositoryProvider).register(data);
+      }
       await _persist(session);
       _syncPush(session.user.id);
       return session;
     });
   }
 
+  /// Apaga notas e conta no Firebase e sai do app.
+  Future<void> deleteAccount({String? password}) async {
+    final id = state.value?.user.id;
+    await GoogleAuth.deleteAccount(
+        password: password, beforeDelete: CloudNotes.delete);
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove('notes.$id');
+    await prefs.remove('notes.$id.pending');
+    await logout();
+  }
+
   /// Revoga no backend (best-effort) e limpa localmente.
   Future<void> logout() async {
+    final id = state.value?.user.id;
     // Primeiro o dispositivo: o `DELETE /me/devices` precisa do bearer.
     await ref.read(pushControllerProvider.notifier).onLogout();
     try {
       await ref.read(authRepositoryProvider).logout();
     } catch (_) {}
+    try {
+      await GoogleAuth.signOut();
+    } catch (_) {}
     await _clear();
+    await _wipeLocal(id);
+  }
+
+  /// Não deixa o histórico (nem notas já salvas na nuvem) para quem usar o
+  /// aparelho depois. Nota ainda não enviada fica, para não se perder.
+  Future<void> _wipeLocal(int? id) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove('search.history');
+    await prefs.remove('compare.history');
+    if (prefs.getBool('notes.$id.pending') == false) {
+      await prefs.remove('notes.$id');
+      await prefs.remove('notes.$id.pending');
+    }
+    ref.invalidate(searchHistoryProvider);
+    ref.invalidate(compareHistoryProvider);
   }
 
   /// `PATCH /auth/me` — persiste e actualiza `session.user`. `422` por

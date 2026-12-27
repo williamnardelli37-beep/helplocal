@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import 'app_colors.dart';
 
@@ -8,7 +7,7 @@ import 'app_colors.dart';
 /// - **Sora** — display, títulos e preços (geométrica, numerais fortes)
 /// - **Manrope** — corpo e labels (humanista, óptima legibilidade)
 abstract final class AppTypography {
-  static TextStyle get display => GoogleFonts.sora(
+  static TextStyle get display => const TextStyle(fontFamily: 'Urbanist').copyWith(
         fontSize: 30,
         fontWeight: FontWeight.w700,
         letterSpacing: -0.8,
@@ -16,7 +15,7 @@ abstract final class AppTypography {
         color: AppColors.ink,
       );
 
-  static TextStyle get headline => GoogleFonts.sora(
+  static TextStyle get headline => const TextStyle(fontFamily: 'Urbanist').copyWith(
         fontSize: 22,
         fontWeight: FontWeight.w700,
         letterSpacing: -0.4,
@@ -24,7 +23,7 @@ abstract final class AppTypography {
         color: AppColors.ink,
       );
 
-  static TextStyle get title => GoogleFonts.sora(
+  static TextStyle get title => const TextStyle(fontFamily: 'Urbanist').copyWith(
         fontSize: 17,
         fontWeight: FontWeight.w600,
         letterSpacing: -0.2,
@@ -32,7 +31,7 @@ abstract final class AppTypography {
       );
 
   /// Preços — sempre com numerais tabulares para alinhar em listas.
-  static TextStyle get price => GoogleFonts.sora(
+  static TextStyle get price => const TextStyle(fontFamily: 'Urbanist').copyWith(
         fontSize: 20,
         fontWeight: FontWeight.w800,
         letterSpacing: -0.3,
@@ -42,34 +41,34 @@ abstract final class AppTypography {
   static TextStyle get priceSmall =>
       price.copyWith(fontSize: 15, fontWeight: FontWeight.w700);
 
-  static TextStyle get body => GoogleFonts.manrope(
+  static TextStyle get body => const TextStyle(fontFamily: 'Urbanist').copyWith(
         fontSize: 15,
         fontWeight: FontWeight.w500,
         height: 1.45,
         color: AppColors.inkSoft,
       );
 
-  static TextStyle get bodyStrong => GoogleFonts.manrope(
+  static TextStyle get bodyStrong => const TextStyle(fontFamily: 'Urbanist').copyWith(
         fontSize: 15,
         fontWeight: FontWeight.w700,
         height: 1.4,
         color: AppColors.ink,
       );
 
-  static TextStyle get caption => GoogleFonts.manrope(
+  static TextStyle get caption => const TextStyle(fontFamily: 'Urbanist').copyWith(
         fontSize: 13,
         fontWeight: FontWeight.w500,
         color: AppColors.grey,
       );
 
-  static TextStyle get label => GoogleFonts.manrope(
+  static TextStyle get label => const TextStyle(fontFamily: 'Urbanist').copyWith(
         fontSize: 12,
         fontWeight: FontWeight.w700,
         letterSpacing: 0.3,
         color: AppColors.inkSoft,
       );
 
-  static TextStyle get button => GoogleFonts.manrope(
+  static TextStyle get button => const TextStyle(fontFamily: 'Urbanist').copyWith(
         fontSize: 15,
         fontWeight: FontWeight.w800,
         letterSpacing: 0.2,

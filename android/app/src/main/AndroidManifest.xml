@@ -7,7 +7,8 @@
     <!-- Push (Android 13+): pedida em runtime, só quando o utilizador liga o toggle. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <application
-        android:usesCleartextTraffic="true"
+        android:usesCleartextTraffic="false"
+        android:allowBackup="false"
         android:label="HelpLocal"
         android:name="${applicationName}"
         android:icon="@mipmap/launcher_icon">

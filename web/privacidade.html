@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacidade · HelpLocal</title>
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:40rem;margin:2rem auto;padding:0 1rem;color:#003049;background:#FDF0D5}button{font:inherit;padding:.5rem 1rem;border-radius:999px;border:1px solid #003049;background:#fff;color:#003049}</style>
+</head>
+<body>
+<h1>Política de privacidade do HelpLocal</h1>
+<p><strong>Responsável:</strong> Loop Web, Caxias do Sul (RS). Contato: williamnardelli37@gmail.com</p>
+<h2>Que dados usamos</h2>
+<ul>
+<li><strong>Conta:</strong> nome e e-mail (Firebase Authentication, do Google). A senha é tratada pelo Google; o HelpLocal não a recebe no banco de dados.</li>
+<li><strong>Notas de compras:</strong> no aparelho e no Firestore (São Paulo), ligadas à sua conta.</li>
+<li><strong>Localização:</strong> se você permitir, para achar locais próximos. É enviada a serviços de mapas (OpenStreetMap, Overpass, OSRM e Esri) e, ao pedir uma rota, ao Google Maps.</li>
+<li><strong>Buscas de produtos:</strong> o texto pesquisado é enviado aos sites dos mercados consultados.</li>
+<li><strong>Medição de uso:</strong> Google Tag Manager, somente com o seu consentimento.</li>
+</ul>
+<h2>Para que usamos</h2>
+<p>Fazer o app funcionar, proteger as contas e, com consentimento, medir o uso. Não vendemos seus dados.</p>
+<h2>Seus direitos (LGPD)</h2>
+<p>Acessar, corrigir e excluir seus dados, e retirar o consentimento. No app, em Perfil &gt; Excluir minha conta, a conta e as notas são apagadas. Para outros pedidos, escreva para o contato acima.</p>
+<p><button onclick="try{localStorage.removeItem('consent')}catch(e){};location.href='/'">Rever minha escolha sobre medição</button></p>
+</body>
+</html>

@@ -10,11 +10,12 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/utils/money.dart';
+import '../../notes/notes_screen.dart';
+import '../../shopping/presentation/list_compare.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/product_tile.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../compare/application/compare_history_controller.dart';
-import '../../shopping/presentation/shopping_ai_panel.dart';
 import '../application/cart_controller.dart';
 
 /// Carrinho no servidor (E2) com estado optimista: checkbox de
@@ -33,7 +34,7 @@ class CartScreen extends ConsumerWidget {
       // inteira (o do separador começa depois da rail).
 
       useRootNavigator: true,
-      backgroundColor: AppColors.background,
+      backgroundColor: Colors.transparent,
       shape: const RoundedRectangleBorder(
         borderRadius:
             BorderRadius.vertical(top: Radius.circular(AppRadius.xl)),
@@ -138,6 +139,11 @@ class CartScreen extends ConsumerWidget {
               icon: const Icon(Icons.delete_sweep_outlined),
             ),
           IconButton(
+            tooltip: 'Notas',
+            onPressed: () => openNotes(context),
+            icon: const Icon(Icons.sticky_note_2_outlined),
+          ),
+          IconButton(
             tooltip: l10n.compareHistoryButton(history.length),
             onPressed: () => _openHistory(context, history),
             icon: Badge(
@@ -185,9 +191,10 @@ class CartScreen extends ConsumerWidget {
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: AppSpacing.xl),
-                    const ShoppingAiPanel(
-                      title: 'Assistente de compras',
-                      message: 'Adicione produtos à sua cesta. A mesma IA da comparação vai avaliar os preços e a cesta completa; a distância será usada para desempatar e indicar onde compensa comprar.',
+                    OutlinedButton.icon(
+                      onPressed: () => openListCompare(context, start: false),
+                      icon: const Icon(Icons.playlist_add),
+                      label: const Text('Digitar ou colar uma lista'),
                     ),
                     const SizedBox(height: AppSpacing.xl),
                     AppButton(
@@ -217,14 +224,11 @@ class CartScreen extends ConsumerWidget {
                         const SizedBox(height: AppSpacing.md),
                     itemBuilder: (context, i) {
                       if (i == 0) {
-                        return ShoppingAiPanel(
-                          title: 'Assistente de compras',
-                          message: 'A mesma IA analisa sua cesta na comparação, considera o preço total e a cesta completa; usa a distância para desempatar e indicar qual mercado compensa mais.',
-                          actionLabel: 'Analisar minha cesta',
-                          onAction: cart.selectedItems.isEmpty
-                              ? null
-                              : () => context.openDetail(AppRoutes.compare),
-                        );
+                        return OutlinedButton.icon(
+                      onPressed: () => openListCompare(context, start: false),
+                      icon: const Icon(Icons.playlist_add),
+                      label: const Text('Digitar ou colar uma lista'),
+                    );
                       }
                       final item = cart.items[i - 1];
                       final id = item.productId;
@@ -269,20 +273,7 @@ class CartScreen extends ConsumerWidget {
                       children: [
                         Row(
                           children: [
-                            Checkbox(
-                              value: cart.allSelected,
-                              onChanged: (v) =>
-                                  controller.selectAll(v ?? false),
-                              activeColor: AppColors.teal,
-                              shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(6)),
-                            ),
-                            Expanded(
-                              child: Text(l10n.selectAll,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: AppTypography.body),
-                            ),
+                            const Spacer(),
                             Flexible(
                               child: Text(
                                 l10n.totalItemsLabel(cart.totalItems),
@@ -295,11 +286,14 @@ class CartScreen extends ConsumerWidget {
                           ],
                         ),
                         const SizedBox(height: AppSpacing.sm),
-                        AppButton(
+                        ValueListenableBuilder<int>(
+                          valueListenable: compareViews,
+                          builder: (context, views, _) => views > 0
+                              ? const SizedBox.shrink()
+                              : AppButton(
                           label: l10n.compareButton,
-                          onPressed: cart.selectedItems.isEmpty
-                              ? null
-                              : () => context.openDetail(AppRoutes.compare),
+                          onPressed: () => openListCompare(context),
+                        ),
                         ),
                       ],
                     ),

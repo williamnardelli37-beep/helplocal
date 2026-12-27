@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/router/navigation_ext.dart';
 import '../../../core/config/app_config.dart';
+import '../../../core/config/privacy_text.dart';
 import '../../../core/layout/content_width.dart';
 import '../../../core/layout/sheet_anchor.dart';
 import '../../../core/router/app_router.dart';
@@ -12,11 +15,105 @@ import '../../../core/theme/app_typography.dart';
 import '../../../core/utils/format.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../auth/application/auth_controller.dart';
+import '../../auth/data/google_auth.dart';
 import '../application/locale_controller.dart';
 
 /// Perfil do utilizador (Fase 6) — menu da v1 modernizado.
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
+
+  void _info(BuildContext context, String title, String text) {
+    showDialog<void>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: Text(title),
+        content: SingleChildScrollView(child: Text(text)),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialog).pop(),
+            child: const Text('Fechar'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _resetPassword(BuildContext context) async {
+    final messenger = ScaffoldMessenger.of(context);
+    var message = 'Sua conta entra pelo Google; a senha é a do Google.';
+    if (GoogleAuth.usesPassword) {
+      final email = GoogleAuth.currentUser!.email!;
+      try {
+        await GoogleAuth.resetPassword(email);
+        message = 'Enviamos o link para trocar a senha para $email.';
+      } catch (_) {
+        message = 'Não foi possível enviar o e-mail agora.';
+      }
+    }
+    messenger.showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  Future<void> _deleteAccount(BuildContext context, WidgetRef ref) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final controller = ref.read(authControllerProvider.notifier);
+    var password = '';
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: const Text('Excluir minha conta'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Text('A conta e as notas salvas serão apagadas. '
+                'Não dá para desfazer.'),
+            if (GoogleAuth.usesPassword)
+              TextField(
+                obscureText: true,
+                decoration: const InputDecoration(labelText: 'Sua senha'),
+                onChanged: (value) => password = value,
+              ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialog).pop(false),
+            child: const Text('Cancelar'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialog).pop(true),
+            child: const Text('Excluir'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    try {
+      await controller.deleteAccount(password: password);
+      messenger.showSnackBar(const SnackBar(content: Text('Conta excluída.')));
+    } catch (error) {
+      debugPrint('Exclusão falhou: $error');
+      messenger.showSnackBar(const SnackBar(
+          content: Text('Não foi possível excluir. Confira a senha e a internet.')));
+    }
+  }
+
+  Future<void> _share(BuildContext context) async {
+    final messenger = ScaffoldMessenger.of(context);
+    await Clipboard.setData(const ClipboardData(
+        text: 'Conheça o HelpLocal: compare preços e economize nas compras.'));
+    messenger.showSnackBar(const SnackBar(content: Text('Convite copiado.')));
+  }
+
+  Future<void> _email(BuildContext context, String subject) async {
+    const email = String.fromEnvironment('SUPPORT_EMAIL');
+    if (email.isEmpty) {
+      return _info(context, subject, 'O e-mail de atendimento ainda não foi configurado.');
+    }
+    await launchUrl(Uri(
+        scheme: 'mailto',
+        path: email,
+        query: 'subject=${Uri.encodeComponent('HelpLocal: $subject')}'));
+  }
 
   void _comingSoon(BuildContext context) {
     ScaffoldMessenger.of(context)
@@ -38,7 +135,7 @@ class ProfileScreen extends ConsumerWidget {
       // inteira (o do separador começa depois da rail).
 
       useRootNavigator: true,
-      backgroundColor: AppColors.background,
+      backgroundColor: Colors.transparent,
       shape: const RoundedRectangleBorder(
         borderRadius:
             BorderRadius.vertical(top: Radius.circular(AppRadius.xl)),
@@ -147,15 +244,18 @@ class ProfileScreen extends ConsumerWidget {
           l10n.myData,
           () => context.openDetail(AppRoutes.myData)
         ),
-        (Icons.place_outlined, l10n.myAddresses, () => _comingSoon(context)),
+        (Icons.place_outlined, l10n.myAddresses,
+          () => context.openDetail(AppRoutes.myData)),
         (
           Icons.lock_outline_rounded,
           l10n.changePassword,
-          () => context.openDetail(AppRoutes.changePassword)
+          () => GoogleAuth.currentUser != null
+              ? _resetPassword(context)
+              : context.openDetail(AppRoutes.changePassword)
         ),
       ],
       [
-        (Icons.share_rounded, l10n.shareApp, () => _comingSoon(context)),
+        (Icons.share_rounded, l10n.shareApp, () => _share(context)),
         (
           Icons.language_rounded,
           l10n.language,
@@ -165,20 +265,29 @@ class ProfileScreen extends ConsumerWidget {
         (
           Icons.lightbulb_outline_rounded,
           l10n.suggestions,
-          () => _comingSoon(context)
+          () => _email(context, 'Sugestão')
         ),
       ],
       [
-        (Icons.quiz_outlined, l10n.faq, () => _comingSoon(context)),
-        (Icons.call_outlined, l10n.contactUs, () => _comingSoon(context)),
+        (Icons.quiz_outlined, l10n.faq, () => _info(context, 'Perguntas e respostas',
+            'Os preços são exatos?\nSão dos catálogos online ou de demonstração. Confirme na loja.\n\n'
+            'Como comparar mercados?\nAdicione produtos ao carrinho e toque em Avaliar mercados.\n\n'
+            'Como chegar ao mercado?\nDepois da avaliação, toque em Direcionar.')),
+        (Icons.call_outlined, l10n.contactUs, () => _email(context, 'Contato')),
         (
           Icons.description_outlined,
           l10n.policies,
-          () => _comingSoon(context)
+          () => _info(context, 'Política de privacidade', privacyText)
         ),
         (Icons.info_outline_rounded, l10n.about, () => _showAbout(context)),
       ],
       [
+        if (GoogleAuth.currentUser != null)
+          (
+            Icons.delete_forever_outlined,
+            'Excluir minha conta',
+            () => _deleteAccount(context, ref)
+          ),
         (
           Icons.power_settings_new_rounded,
           l10n.signOut,

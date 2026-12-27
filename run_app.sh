@@ -66,5 +66,8 @@ if ! dart run llamadart:web_setup; then
 fi
 
 echo "Abrindo HelpLocal em http://127.0.0.1:${WEB_PORT}"
-flutter run -d web-server --web-hostname 127.0.0.1 --web-port "$WEB_PORT" \
+FIREBASE_ARGS=()
+[ -f firebase_config.json ] && FIREBASE_ARGS=(--dart-define-from-file=firebase_config.json)
+[ -n "${FUEL_API_URL:-}" ] && FIREBASE_ARGS+=("--dart-define=FUEL_API_URL=$FUEL_API_URL")
+flutter run ${FIREBASE_ARGS[@]+"${FIREBASE_ARGS[@]}"} -d web-server --web-hostname 127.0.0.1 --web-port "$WEB_PORT" \
   --dart-define=ZAFFARI_PROXY_URL="http://127.0.0.1:${PROXY_PORT}"

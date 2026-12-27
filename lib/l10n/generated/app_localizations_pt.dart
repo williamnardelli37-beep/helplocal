@@ -444,7 +444,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get detailPickCompare =>
-      'Seleccione os itens no carrinho e toque em COMPARAR para ver os mercados aqui.';
+      'Selecione os itens no carrinho e toque em COMPARAR para ver os mercados aqui.';
 
   @override
   String get detailPickSetting => 'Escolha uma opção à esquerda.';
@@ -703,7 +703,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String totalItemsLabel(int count) {
-    return 'Total: $count itens';
+    return count == 1 ? 'Total: 1 item' : 'Total: $count itens';
   }
 
   @override

@@ -61,7 +61,7 @@ function createServer({ fetchImpl = globalThis.fetch, providers = PROVIDERS, tim
     if (!provider) return send(res, 404, { error: 'Supermercado não cadastrado.', provider: providerId });
     if (!provider.enabled) return send(res, 424, { error: provider.reason || 'Catálogo oficial indisponível.', provider: providerId, unavailable: true });
     const query = (incoming.searchParams.get('q') || '').trim();
-    if (!query || query.length > 120) return send(res, 400, { error: 'Informe um produto válido (até 120 caracteres).' });
+    if (!query || query.length > 120 || query === '.' || query === '..') return send(res, 400, { error: 'Informe um produto válido (até 120 caracteres).' });
 
     let upstreamBase;
     try { upstreamBase = new URL(provider.base); }

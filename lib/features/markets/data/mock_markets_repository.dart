@@ -7,6 +7,7 @@ import '../../../core/mock/mock_mappers.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/network/paged.dart';
 import '../../../core/utils/format.dart';
+import '../presentation/catalog_products.dart';
 import 'markets_repository.dart';
 
 /// Mercados sobre o `db.json` — só em `flutter test`. As avaliações
@@ -19,10 +20,16 @@ class MockMarketsRepository implements MarketsRepository {
 
   MockDb get _db => _map.db;
 
+  // Só aparecem mercados em que a busca de produtos funciona.
+  List<MockMarket> get _searchable => [
+        for (final m in _db.markets)
+          if (catalogStores.contains(m.tradeName)) m,
+      ];
+
   List<MockMarket> _all(MarketType? type) => switch (type) {
-        MarketType.market => _db.markets,
+        MarketType.market => _searchable,
         MarketType.fuelStation => _db.fuelStations,
-        null => [..._db.markets, ..._db.fuelStations],
+        null => [..._searchable, ..._db.fuelStations],
       };
 
   Future<int?> _myRating(int id) async =>

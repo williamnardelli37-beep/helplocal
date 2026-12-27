@@ -19,6 +19,7 @@ import 'window_class.dart';
 /// uma `GlobalKey` ao mestre mantém-lhe o estado (scroll, formulários).
 class MasterDetail extends StatefulWidget {
   const MasterDetail({
+    this.reverse = false,
     super.key,
     required this.master,
     required this.detail,
@@ -26,6 +27,8 @@ class MasterDetail extends StatefulWidget {
     required this.placeholder,
   });
 
+  /// Detalhe à esquerda e lista à direita.
+  final bool reverse;
   final Widget master;
   final Widget detail;
   final bool detailOpen;
@@ -60,8 +63,13 @@ class _MasterDetailState extends State<MasterDetail> {
     final layout = widthClassFor(paneWidthOf(context)) == WidthClass.compact
         ? compact
         : TwoPane(
-            start: master,
-            end: Stack(
+            start: widget.reverse ? Stack(
+              children: [
+                if (!detailOpen) Positioned.fill(child: placeholder),
+                detailLayer,
+              ],
+            ) : master,
+            end: widget.reverse ? master : Stack(
               children: [
                 if (!detailOpen) Positioned.fill(child: placeholder),
                 detailLayer,
@@ -72,7 +80,7 @@ class _MasterDetailState extends State<MasterDetail> {
     // Scaffold anfitrião: mestre e detalhe ficam aninhados nele, por isso
     // um SnackBar aparece uma só vez (o ScaffoldMessenger só o mostra nos
     // Scaffolds de topo) e à largura toda.
-    return Scaffold(backgroundColor: AppColors.background, body: layout);
+    return Scaffold(backgroundColor: Colors.transparent, body: layout);
   }
 }
 
