@@ -48,7 +48,7 @@ bool matches(String wanted, String title) {
 /// Lê uma lista digitada ou colada: um item por linha ("2x leite 1L").
 List<Wanted> parseList(String text) => [
       for (final raw in text.split(RegExp(r'[\n;]')))
-        if (_line(raw) case final item?) item,
+        ?_line(raw),
     ];
 
 Wanted? _line(String raw) {

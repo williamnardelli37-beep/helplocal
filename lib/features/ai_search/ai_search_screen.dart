@@ -15,7 +15,6 @@ import '../map/application/nearby_origin.dart';
 import '../cart/application/cart_controller.dart';
 import '../catalog/domain/product.dart';
 import '../markets/data/markets_repository.dart';
-import '../markets/domain/market.dart';
 import '../../core/router/app_router.dart';
 import 'ai_search_client.dart';
 
@@ -153,7 +152,7 @@ class _AiSearchScreenState extends ConsumerState<AiSearchScreen> {
           // e coordenadas verificadas pelo próprio serviço da aplicação.
           try {
             nearbyMarkets = await ref.read(marketsRepositoryProvider).nearby(
-                  origin!,
+                  origin,
                   radiusKm: 15,
                   type: MarketType.market,
                 );
@@ -169,7 +168,7 @@ class _AiSearchScreenState extends ConsumerState<AiSearchScreen> {
                     name: market.tradeName,
                     kind: 'supermercado',
                     point: market.location,
-                    distanceKm: market.distanceFrom(origin!) ?? 0,
+                    distanceKm: market.distanceFrom(origin) ?? 0,
                     address: market.address.display.isEmpty
                         ? null
                         : market.address.display,
@@ -185,7 +184,7 @@ class _AiSearchScreenState extends ConsumerState<AiSearchScreen> {
           // não há estabelecimentos cadastrados no diretório HelpLocal.
           places = await client.search(
             wantsPlaces ? q : 'supermercado perto de mim',
-            origin!,
+            origin,
           );
         } catch (error) {
           placesError = error;
@@ -273,7 +272,7 @@ class _AiSearchScreenState extends ConsumerState<AiSearchScreen> {
       });
       if (places?.places.isNotEmpty == true) {
         _map.fitCamera(CameraFit.coordinates(
-          coordinates: [origin!, ...places!.places.take(15).map((p) => p.point)],
+          coordinates: [origin, ...places!.places.take(15).map((p) => p.point)],
           padding: const EdgeInsets.all(44),
           maxZoom: 16,
         ));
@@ -451,7 +450,7 @@ class _AiSearchScreenState extends ConsumerState<AiSearchScreen> {
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 22),
                 sliver: SliverList.separated(
                   itemCount: _products.length,
-                  separatorBuilder: (_, __) => const SizedBox(height: 10),
+                  separatorBuilder: (_, _) => const SizedBox(height: 10),
                   itemBuilder: (context, i) => _ProductCard(product: _products[i], onAdd: () => _addToList(_products[i])),
                 ),
               ),
@@ -486,7 +485,7 @@ class _AiSearchScreenState extends ConsumerState<AiSearchScreen> {
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
                 sliver: SliverList.separated(
                   itemCount: places.length,
-                  separatorBuilder: (_, __) => const SizedBox(height: 9),
+                  separatorBuilder: (_, _) => const SizedBox(height: 9),
                   itemBuilder: (context, i) => _PlaceCard(place: places[i], selected: places[i].id == _selected?.id, onTap: () { _select(places[i]); }, onDirections: () => _directions(places[i])),
                 ),
               ),
@@ -567,7 +566,7 @@ class _ProductCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(16),
           child: Container(
             width: 94, height: 100, color: Colors.white,
-            child: product.image == null ? const Icon(Icons.shopping_bag_outlined, color: AppColors.grey, size: 34) : Image.network(product.image!, fit: BoxFit.contain, errorBuilder: (_, __, ___) => const Icon(Icons.shopping_bag_outlined, color: AppColors.grey, size: 34)),
+            child: product.image == null ? const Icon(Icons.shopping_bag_outlined, color: AppColors.grey, size: 34) : Image.network(product.image!, fit: BoxFit.contain, errorBuilder: (_, _, _) => const Icon(Icons.shopping_bag_outlined, color: AppColors.grey, size: 34)),
           ),
         ),
         const SizedBox(width: 13),

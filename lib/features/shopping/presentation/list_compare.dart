@@ -143,10 +143,12 @@ class _ListCompareViewState extends ConsumerState<ListCompareView> {
         ],
       ),
     );
-    if (chosen != null && mounted) setState(() {
-      _choices['$store|$i'] = chosen;
-      _advice = null;
-    });
+    if (chosen != null && mounted) {
+      setState(() {
+        _choices['$store|$i'] = chosen;
+        _advice = null;
+      });
+    }
   }
 
   Future<void> _finish(StoreTotal s) async {

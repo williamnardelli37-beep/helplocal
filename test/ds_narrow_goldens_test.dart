@@ -1,6 +1,5 @@
 import 'package:alchemist/alchemist.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:helplocal_app/core/utils/price_rank.dart';
 import 'package:helplocal_app/core/layout/window_class.dart';

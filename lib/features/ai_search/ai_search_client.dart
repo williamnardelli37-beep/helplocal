@@ -6,7 +6,6 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart';
 import 'search_ai.dart';
-import '../auth/application/auth_controller.dart';
 
 class AiPlace {
   const AiPlace({
@@ -438,11 +437,11 @@ class AiSearchClient {
       'fuel:LPG': 'GLP',
       'fuel:lpg': 'GLP',
     };
-    return [
+    return {
       for (final entry in keys.entries)
         if (['yes', 'true', '1'].contains(tags[entry.key]?.toString().toLowerCase()))
           entry.value,
-    ].toSet().toList();
+    }.toList();
   }
 
   static List<String> _chargerDetails(Map<String, dynamic> tags) {

@@ -11,7 +11,7 @@ void main() {
       expect(AiSearchClient.classifyPlaceQuery('gasolina comum'), 'posto');
       expect(AiSearchClient.classifyPlaceQuery('diesel S10'), 'posto');
       expect(AiSearchClient.classifyPlaceQuery('GNV perto de mim'), 'posto');
-      expect(AiSearchClient.filtersForPlaceQuery('gasolina comum'), contains('[\"amenity\"=\"fuel\"]'));
+      expect(AiSearchClient.filtersForPlaceQuery('gasolina comum'), contains('["amenity"="fuel"]'));
     });
 
     test('conveniências usam categoria própria e não são confundidas com mercados', () {
@@ -22,7 +22,7 @@ void main() {
     test('carregadores elétricos usam a categoria de recarga', () {
       expect(AiSearchClient.classifyPlaceQuery('carregador elétrico'), 'eletrico');
       expect(AiSearchClient.classifyPlaceQuery('estação de recarga'), 'eletrico');
-      expect(AiSearchClient.filtersForPlaceQuery('carregador elétrico'), contains('[\"amenity\"=\"charging_station\"]'));
+      expect(AiSearchClient.filtersForPlaceQuery('carregador elétrico'), contains('["amenity"="charging_station"]'));
     });
   });
 
